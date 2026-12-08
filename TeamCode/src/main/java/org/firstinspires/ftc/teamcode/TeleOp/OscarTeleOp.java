@@ -41,7 +41,7 @@ public class OscarTeleOp extends OpMode {
     // This section tells the program all of the different pieces of hardware that are on our robot that we will use in the program.
     private ElapsedTime runtime = new ElapsedTime();
     private final FramerateCalculator fps = new FramerateCalculator(runtime);
-    private double speed = 0.75;
+    private double speed = 1;
 
     private boolean automatedDrive;
 
@@ -152,6 +152,9 @@ public class OscarTeleOp extends OpMode {
         gamepad1.setLedColor(0, 0, 255, 10);
         gamepad2.setLedColor(0, 0, 255, 10);
 
+
+        robot.flipperLift.setPosition(0.8);
+
         robot.enableBrakes();
     }
 
@@ -177,6 +180,12 @@ public class OscarTeleOp extends OpMode {
 
         if (gamepad2.rightBumperWasPressed()) {
             robot.launcher.fire(FireMode.WAIT_FOR_SECOND_FOR_SAFE);
+        }
+
+        if (gamepad2.squareWasPressed()) {
+            robot.flipperLift.setPosition(0.7);
+        } else if (gamepad2.squareWasReleased()) {
+            robot.flipperLift.setPosition(0.75);
         }
 
         if (robot.controlMode == STANDARD_ROBOT_CENTRIC) {
@@ -250,7 +259,7 @@ public class OscarTeleOp extends OpMode {
         // This function is very math-heavy.
         // Don't mess with it unless you REALLY know what you're doing.
         double leftY = -this.gamepad1.left_stick_y;
-        double rightX = -this.gamepad1.right_stick_x;
+        double rightX = 2 * -this.gamepad1.right_stick_x;
         double leftX = this.gamepad1.left_stick_x;
 
         // TODO Decide if this is necessary (or the place to implement this)
@@ -267,10 +276,10 @@ public class OscarTeleOp extends OpMode {
 
         double[] motorPowers = new double[4];
 
-        motorPowers[0] = (leftY - leftX - rightX); // frontLeftDrive
-        motorPowers[1] = (leftY + leftX + rightX); // frontRightDrive
-        motorPowers[2] = (leftY + leftX - rightX); // backLeftDrive
-        motorPowers[3] = (leftY - leftX + rightX); // backRightDrive
+        motorPowers[0] = (leftY - leftX - rightX) * speed; // frontLeftDrive
+        motorPowers[1] = (leftY + leftX + rightX) * speed; // frontRightDrive
+        motorPowers[2] = (leftY + leftX - rightX) * speed; // backLeftDrive
+        motorPowers[3] = (leftY - leftX + rightX) * speed; // backRightDrive
 
         setIndividualPowers(motorPowers);
     }
@@ -338,6 +347,8 @@ public class OscarTeleOp extends OpMode {
         telemetry.addLine("Blackboard:");
         telemetry.addData("Last saved Alliance", blackboard.get(ALLIANCE_KEY));
         telemetry.addData("Position grab successful", blackboardPositioningSucessful);
+
+        robot.addEverythingToTelemetry();
 
         telemetry.update();
     }

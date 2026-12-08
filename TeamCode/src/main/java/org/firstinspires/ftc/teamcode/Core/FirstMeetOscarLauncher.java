@@ -114,8 +114,10 @@ public class FirstMeetOscarLauncher implements Launcher {
                 robot.frontHoodServo.setPosition(1);
                 robot.backHoodServo.setPosition(1);
 
-                frontTargetSpeed = 0;
+                frontTargetSpeed = 100;
                 backTargetSpeed = 0;
+                robot.frontLauncherWheels.setVelocity(100);
+                robot.backLauncherWheels.setVelocity(0);
 
                 currentState = STANDBY;
                 firing = false;
@@ -171,18 +173,16 @@ public class FirstMeetOscarLauncher implements Launcher {
     }
 
     private double findFrontMotorSpeed() {
-        return 500;
+        return 700;
     }
 
     private double findBackMotorSpeed() {
-        return 500;
+        return 700;
     }
 
     private double findFrontHoodNectarPosition() {return 1;}
     private double findBackHoodNectarPosition() {
-        return angleToServoPosition(
-                findHoodAngle(0)
-        );
+        return 0.8;
     }
 
     private double findFrontHoodPollenPosition() {return 1;}
@@ -200,6 +200,6 @@ public class FirstMeetOscarLauncher implements Launcher {
     }
 
     private double findHoodAngle(double distance) {
-        return 30;
+        return 60;
     }
 }
