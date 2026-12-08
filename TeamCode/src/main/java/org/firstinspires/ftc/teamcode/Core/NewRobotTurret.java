@@ -12,19 +12,22 @@ public class NewRobotTurret implements Turret {
     public void update() {
 
     }
-
+    public double currentAngle = 0; //starts facing right, positive angle is counterclockwise
+    public double targetAngle = 0;
     @Override
     public void getTargetRotation() {
-
+        /*math*/;
     }
-
     @Override
     public void getCurrentRotation() {
-
+        currentAngle = 0; //get current turret angle
     }
 
     @Override
-    public boolean isLocked() {
-        return true;
+    public boolean isLocked(double tolerance) {
+        getCurrentRotation();
+        getTargetRotation();
+        return Math.abs(currentAngle - targetAngle) < tolerance;
     }
+
 }

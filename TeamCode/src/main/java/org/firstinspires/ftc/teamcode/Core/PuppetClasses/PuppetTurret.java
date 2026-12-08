@@ -25,7 +25,7 @@ public class PuppetTurret implements Turret {
     }
 
     @Override
-    public boolean isLocked() {
+    public boolean isLocked(double tolerance) {
         return false;
     }
 }

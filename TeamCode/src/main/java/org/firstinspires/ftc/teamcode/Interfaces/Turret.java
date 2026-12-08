@@ -4,6 +4,6 @@ public interface Turret {
     void update();
     void getTargetRotation();
     void getCurrentRotation();
-    boolean isLocked();
+    boolean isLocked(double tolerance);
 
 }
