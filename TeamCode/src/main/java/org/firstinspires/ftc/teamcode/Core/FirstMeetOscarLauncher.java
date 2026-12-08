@@ -138,6 +138,9 @@ public class FirstMeetOscarLauncher implements Launcher {
     private void startRevvingMotors() {
         firing = true;
 
+        frontTargetSpeed = findFrontMotorSpeed();
+        backTargetSpeed = findBackMotorSpeed();
+
         robot.frontHoodServo.setPosition(findFrontHoodNectarPosition());
         robot.backHoodServo.setPosition(findBackHoodNectarPosition());
 
