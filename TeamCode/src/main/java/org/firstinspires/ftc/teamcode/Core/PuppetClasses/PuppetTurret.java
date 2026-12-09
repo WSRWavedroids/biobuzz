@@ -15,12 +15,7 @@ public class PuppetTurret implements Turret {
     }
 
     @Override
-    public void getTargetRotation() {
-
-    }
-
-    @Override
-    public void getCurrentRotation() {
+    public void setTargetPosition() {
 
     }
 
