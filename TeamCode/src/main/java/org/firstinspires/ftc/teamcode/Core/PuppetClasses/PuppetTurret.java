@@ -15,12 +15,8 @@ public class PuppetTurret implements Turret {
     }
 
     @Override
-    public void setTargetPosition() {
+    public void setMode(Mode mode) {
 
     }
 
-    @Override
-    public boolean isLocked(double tolerance) {
-        return false;
-    }
 }
