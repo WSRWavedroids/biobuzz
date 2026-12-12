@@ -12,6 +12,10 @@ public class StationaryFiringCalculator implements FiringDetailsCalculator {
         this.robot = robot;
     }
 
+    /**
+     * returns the horizontal rotation to aim the turret at the hive (TODO Michael is this deg or rad?)
+     * @return
+     */
     @Override
     public double findAngleToHive() {
         final Pose robotPose = robot.pedroPathingDriver.getPosition();
@@ -20,11 +24,19 @@ public class StationaryFiringCalculator implements FiringDetailsCalculator {
         return globalAngle - robotPose.heading();
     }
 
+    /**
+     * returns the distance to the current alliance's hive
+     * @return
+     */
     @Override
     public double findDistanceToHive() {
         return robot.pedroPathingDriver.getPosition().distance(getHivePose());
     }
 
+    /**
+     * returns the current alliance's hive position
+     * @return
+     */
     private Pose getHivePose() {
         if (robot.alliance == BLUE) {
             return robot.pedroPathingDriver.findHiveZone().BLUE_POSE;
