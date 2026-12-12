@@ -15,11 +15,8 @@ import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -28,23 +25,6 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Core.HiveTipFinder;
-import org.firstinspires.ftc.teamcode.Core.LauncherTester;
-import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetBallPathChain;
-import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetElementPositionFinder;
-import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetIntake;
-import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetPedroPathingDriver;
-import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetStorage;
-import org.firstinspires.ftc.teamcode.Core.ezPID;
-import org.firstinspires.ftc.teamcode.Interfaces.BallPathChain;
-import org.firstinspires.ftc.teamcode.Interfaces.ElementPositionFinder;
-import org.firstinspires.ftc.teamcode.Interfaces.HiveTipDetector;
-import org.firstinspires.ftc.teamcode.Interfaces.Intake;
-import org.firstinspires.ftc.teamcode.Interfaces.Launcher;
-import org.firstinspires.ftc.teamcode.Interfaces.PedroPathingDriver;
-import org.firstinspires.ftc.teamcode.Interfaces.Storage;
-
-import java.util.List;
 
 public class TestBotRobot {
 

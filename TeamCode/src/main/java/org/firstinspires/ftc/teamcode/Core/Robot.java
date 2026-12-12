@@ -29,12 +29,11 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetBallPathChain;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetElementPositionFinder;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetHiveTipDetector;
-import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetIntake;
-import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetLauncher;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetPedroPathingDriver;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetStorage;
 import org.firstinspires.ftc.teamcode.Interfaces.BallPathChain;
 import org.firstinspires.ftc.teamcode.Interfaces.ElementPositionFinder;
+import org.firstinspires.ftc.teamcode.Interfaces.FiringDetailsCalculator;
 import org.firstinspires.ftc.teamcode.Interfaces.HiveTipDetector;
 import org.firstinspires.ftc.teamcode.Interfaces.Intake;
 import org.firstinspires.ftc.teamcode.Interfaces.Launcher;
@@ -53,8 +52,9 @@ public class Robot {
     public VoltageSensor voltageSensor;
 
     public DcMotorEx frontLauncherWheels;
-    public DcMotorEx backLauncherWheels;
+    public DcMotorEx launcherMotor;
 
+    public Servo turretServo;
     public Servo leftLauncherServo;
     public Servo rightLauncherServo;
 
@@ -93,6 +93,7 @@ public class Robot {
     public Limelight3A limelight;
     public PedroPathingDriver pedroPathingDriver;
     public Storage storage;
+    public FiringDetailsCalculator firingCalculator;
 
     public enum Alliance {
         BLUE(2), RED(1);
@@ -157,7 +158,7 @@ public class Robot {
         backRightDrive = hardwareMap.get(DcMotorEx.class, "backRightDrive");
 
         frontLauncherWheels = hardwareMap.get(DcMotorEx.class, "frontLauncherMotor");
-        backLauncherWheels = hardwareMap.get(DcMotorEx.class, "backLauncherMotor");
+        launcherMotor = hardwareMap.get(DcMotorEx.class, "backLauncherMotor");
 
         leftLauncherServo = hardwareMap.get(Servo.class, "leftLauncherServo");
         rightLauncherServo = hardwareMap.get(Servo.class, "rightLauncherServo");
@@ -194,11 +195,11 @@ public class Robot {
         ballPathChain = new PuppetBallPathChain(this);
         elementPositionFinder = new PuppetElementPositionFinder(this);
         hiveTipDetector = new PuppetHiveTipDetector(this);
-        intake = new FirstMeetIntake(this);
+        intake = new BasicIntake(this);
         launcher = new SecondMeetOscarLauncher(this);
         pedroPathingDriver = new PuppetPedroPathingDriver(this);
         storage = new PuppetStorage(this);
-
+        firingCalculator = new StationaryFiringCalculator(this);
 
 
 
@@ -210,7 +211,7 @@ public class Robot {
         backRightDrive.setDirection(FORWARD);
 
         frontLauncherWheels.setDirection(REVERSE);
-        backLauncherWheels.setDirection(FORWARD);
+        launcherMotor.setDirection(FORWARD);
 
         // This tells the motors to chill when we're not powering them.
         frontRightDrive.setZeroPowerBehavior(BRAKE);

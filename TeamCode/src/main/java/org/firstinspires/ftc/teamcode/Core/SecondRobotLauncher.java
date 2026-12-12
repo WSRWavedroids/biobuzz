@@ -1,0 +1,125 @@
+package org.firstinspires.ftc.teamcode.Core;
+
+import static org.firstinspires.ftc.teamcode.Core.FireMode.*;
+import static org.firstinspires.ftc.teamcode.Core.SecondRobotLauncher.LauncherState.*;
+
+import org.firstinspires.ftc.teamcode.Interfaces.Launcher;
+
+public class SecondRobotLauncher implements Launcher {
+    private Robot robot;
+    enum LauncherState {READY, WAIT_SECOND_FOR_SAFE, REVVING_MOTOR, LAUNCHING}
+    private LauncherState currentState = LauncherState.READY;
+    private FireMode fireMode = NOT_FIRING;
+    private boolean firing = false;
+    private double targetSpeed = 0;
+    private double timerStartTime = 0;
+
+    private static final double TOLERANCE = 25;
+    private static final double LAUNCH_THRESHOLD = 50;
+    private static final double LAUNCHER_DONE_TIME_SECONDS = 3;
+
+    public SecondRobotLauncher(Robot robot) {
+        this.robot = robot;
+    }
+
+    @Override
+    public void fire(FireMode mode) {
+        fireMode = mode;
+    }
+
+    @Override
+    public boolean isFiring() {
+        return false;
+    }
+
+    @Override
+    public void update() {
+        switch (currentState) {
+            case READY:
+                switch (fireMode) {
+                    case NOT_FIRING:
+                        break;
+                    case FIRE_NOW_IF_READY:
+                        fireMode = NOT_FIRING;
+                        if (isSafeToFire()) {
+                            startRevvingMotor();
+                        }
+                        break;
+                    case WAIT_FOR_SECOND_FOR_SAFE:
+                        fireMode = NOT_FIRING;
+                        timerStartTime = robot.runtime.seconds();
+                        currentState = WAIT_SECOND_FOR_SAFE;
+                        break;
+                    case FIRE_WHENEVER_SAFE:
+                        if (isSafeToFire()) {
+                            startRevvingMotor();
+                            fireMode = NOT_FIRING;
+                        }
+                        break;
+                }
+                break;
+            case WAIT_SECOND_FOR_SAFE:
+                if (isSafeToFire()) {
+                    startRevvingMotor();
+                } else if (robot.runtime.seconds() - timerStartTime >= 1) {
+                    currentState = LauncherState.READY;
+                }
+                break;
+            case REVVING_MOTOR:
+                if (Math.abs(robot.frontLauncherWheels.getVelocity() - targetSpeed) <= TOLERANCE) {
+                    robot.intake.intake();
+                    timerStartTime = robot.runtime.seconds();
+                    currentState = LAUNCHING;
+                }
+                break;
+            case LAUNCHING:
+                if (robot.frontLauncherWheels.getVelocity() - targetSpeed <= LAUNCH_THRESHOLD) {
+                    robot.intake.stop();
+                    currentState = REVVING_MOTOR;
+                } else if (robot.runtime.seconds() - timerStartTime >= LAUNCHER_DONE_TIME_SECONDS) {
+                    reset();
+                    currentState = READY;
+                }
+                break;
+        }
+    }
+
+
+
+    @Override
+    public void addTelemetry() {
+
+    }
+
+    private boolean isSafeToFire() {
+        return true; // TODO
+    }
+
+    private void startRevvingMotor() {
+        firing = true;
+
+        targetSpeed = findMotorSpeed(robot.firingCalculator.findDistanceToHive());
+
+        robot.launcherMotor.setVelocity(findFiringAngle());
+
+        robot.backHoodServo.setPosition(0.15);
+
+        timerStartTime = robot.runtime.seconds();
+        currentState = LauncherState.REVVING_MOTOR;
+    }
+
+    private double findMotorSpeed(double distance) {
+        return 0; // TODO
+    }
+    private double findFiringAngle() {
+        return 0.5;
+    }
+
+    private void reset() {
+        robot.intake.stop();
+        targetSpeed = 0;
+        robot.launcherMotor.setVelocity(0);
+        firing = false;
+
+    }
+}

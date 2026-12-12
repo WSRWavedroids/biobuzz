@@ -41,9 +41,9 @@ public class FirstMeetLauncherInverted implements Launcher {
     public FirstMeetLauncherInverted(Robot robot) {
         this.robot = robot;
 //        front = new ezPID(robot.frontLauncherWheels, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
-//        back = new ezPID(robot.backLauncherWheels, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
+//        back = new ezPID(robot.launcherMotor, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
         robot.frontLauncherWheels.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, i, d, f));
-        robot.backLauncherWheels.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, i, d, f));
+        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, i, d, f));
     }
 
     @Override
@@ -90,7 +90,7 @@ public class FirstMeetLauncherInverted implements Launcher {
                 }
                 break;
             case REV_MOTOR:
-                if (Math.abs(robot.frontLauncherWheels.getVelocity() - frontTargetSpeed) <= TOLERANCE && Math.abs(robot.backLauncherWheels.getVelocity() - backTargetSpeed) <= TOLERANCE) {
+                if (Math.abs(robot.frontLauncherWheels.getVelocity() - frontTargetSpeed) <= TOLERANCE && Math.abs(robot.launcherMotor.getVelocity() - backTargetSpeed) <= TOLERANCE) {
                     lift();
                 }
                 break;
@@ -117,7 +117,7 @@ public class FirstMeetLauncherInverted implements Launcher {
                 frontTargetSpeed = 100;
                 backTargetSpeed = 0;
                 robot.frontLauncherWheels.setVelocity(100);
-                robot.backLauncherWheels.setVelocity(0);
+                robot.launcherMotor.setVelocity(0);
 
                 currentState = STANDBY;
                 firing = false;
@@ -132,7 +132,7 @@ public class FirstMeetLauncherInverted implements Launcher {
         robot.telemetry.addData("Firing", firing);
         robot.telemetry.addData("Front Wheel Velocity", robot.frontLauncherWheels.getVelocity());
         robot.telemetry.addData("Front Wheel Target Velocity", frontTargetSpeed);
-        robot.telemetry.addData("Back Wheel Velocity", robot.backLauncherWheels.getVelocity());
+        robot.telemetry.addData("Back Wheel Velocity", robot.launcherMotor.getVelocity());
         robot.telemetry.addData("Back Wheel Target Velocity", backTargetSpeed);
         robot.telemetry.addLine();
     }
@@ -144,7 +144,7 @@ public class FirstMeetLauncherInverted implements Launcher {
         backTargetSpeed = findBackMotorSpeed();
 
         robot.frontLauncherWheels.setVelocity(frontTargetSpeed);
-        robot.backLauncherWheels.setVelocity(backTargetSpeed);
+        robot.launcherMotor.setVelocity(backTargetSpeed);
 
         robot.leftLauncherServo.setPosition(0);
         robot.rightLauncherServo.setPosition(1);

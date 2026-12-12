@@ -7,16 +7,16 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import org.firstinspires.ftc.teamcode.Interfaces.Launcher;
 
 @Configurable
-public class LauncherTester implements Launcher {
+public class OscarLauncherTester implements Launcher {
     private Robot robot;
     private final int TICKS_PER_ROTATION = 28;
 
 //    private final ezPID front;
 //    private final ezPID back;
-    public LauncherTester(Robot robot) {
+    public OscarLauncherTester(Robot robot) {
         this.robot = robot;
 //        front = new ezPID(robot.frontLauncherWheels, TICKS_PER_ROTATION, p, i, d, f, kneecapIN, tolerance, ezPID.movementType.SPEED);
-//        back = new ezPID(robot.backLauncherWheels, TICKS_PER_ROTATION, p, i, d, f, kneecapIN, tolerance, ezPID.movementType.SPEED);
+//        back = new ezPID(robot.launcherMotor, TICKS_PER_ROTATION, p, i, d, f, kneecapIN, tolerance, ezPID.movementType.SPEED);
     }
     public static double frontLauncherSpeed = 0, backLauncherSpeed = 0, p = 500, i = 0, d = 0, f = 20, kneecapIN = 0, tolerance = 0;
     public static boolean isFiring;
@@ -37,14 +37,14 @@ public class LauncherTester implements Launcher {
     @Override
     public void update() {
         robot.frontLauncherWheels.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, i, d, f));
-        robot.backLauncherWheels.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, i, d, f));
+        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, i, d, f));
 
         if (stopLauncher) {
             robot.frontLauncherWheels.setVelocity(0);
-            robot.backLauncherWheels.setVelocity(0);
+            robot.launcherMotor.setVelocity(0);
         } else {
             robot.frontLauncherWheels.setVelocity(frontLauncherSpeed);
-            robot.backLauncherWheels.setVelocity(backLauncherSpeed);
+            robot.launcherMotor.setVelocity(backLauncherSpeed);
         }
 
 
@@ -59,7 +59,7 @@ public class LauncherTester implements Launcher {
         Robot.panelsTelemetry.addData("Front Velocity", robot.frontLauncherWheels.getVelocity());
         Robot.panelsTelemetry.addData("Front Target", frontLauncherSpeed);
 
-        Robot.panelsTelemetry.addData("Back Velocity", robot.backLauncherWheels.getVelocity());
+        Robot.panelsTelemetry.addData("Back Velocity", robot.launcherMotor.getVelocity());
         Robot.panelsTelemetry.addData("Back Target", backLauncherSpeed);
     }
 

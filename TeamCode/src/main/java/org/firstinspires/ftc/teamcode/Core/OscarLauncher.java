@@ -32,7 +32,7 @@ public class OscarLauncher implements Launcher {
     public OscarLauncher(Robot robot) {
         this.robot = robot;
         front = new ezPID(robot.frontLauncherWheels, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
-        back = new ezPID(robot.backLauncherWheels, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
+        back = new ezPID(robot.launcherMotor, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
 
     }
 
@@ -121,7 +121,7 @@ public class OscarLauncher implements Launcher {
         robot.telemetry.addData("Firing", firing);
         robot.telemetry.addData("Front Wheel Velocity", robot.frontLauncherWheels.getVelocity());
         robot.telemetry.addData("Front Wheel Target Velocity", frontTargetSpeed);
-        robot.telemetry.addData("Back Wheel Velocity", robot.backLauncherWheels.getVelocity());
+        robot.telemetry.addData("Back Wheel Velocity", robot.launcherMotor.getVelocity());
         robot.telemetry.addData("Back Wheel Target Velocity", backTargetSpeed);
         robot.telemetry.addLine();
     }

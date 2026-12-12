@@ -39,7 +39,7 @@ public class FirstMeetOscarLauncher implements Launcher {
     public FirstMeetOscarLauncher(Robot robot) {
         this.robot = robot;
         front = new ezPID(robot.frontLauncherWheels, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
-        back = new ezPID(robot.backLauncherWheels, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
+        back = new ezPID(robot.launcherMotor, TICKS_PER_ROTATION, p, i, d, f, KNEECAP, TOLERANCE, ezPID.movementType.SPEED);
 
     }
 
@@ -108,8 +108,8 @@ public class FirstMeetOscarLauncher implements Launcher {
             case RESET:
                 robot.flipperLift.setPosition(0);
 
-                robot.frontLauncherServo.setPosition(0);
-                robot.backLauncherServo.setPosition(0);
+                //robot.frontLauncherServo.setPosition(0);
+                //robot.backLauncherServo.setPosition(0);
 
                 robot.frontHoodServo.setPosition(1);
                 robot.backHoodServo.setPosition(1);
@@ -117,7 +117,7 @@ public class FirstMeetOscarLauncher implements Launcher {
                 frontTargetSpeed = 100;
                 backTargetSpeed = 0;
                 robot.frontLauncherWheels.setVelocity(100);
-                robot.backLauncherWheels.setVelocity(0);
+                robot.launcherMotor.setVelocity(0);
 
                 currentState = STANDBY;
                 firing = false;
@@ -132,7 +132,7 @@ public class FirstMeetOscarLauncher implements Launcher {
         robot.telemetry.addData("Firing", firing);
         robot.telemetry.addData("Front Wheel Velocity", robot.frontLauncherWheels.getVelocity());
         robot.telemetry.addData("Front Wheel Target Velocity", frontTargetSpeed);
-        robot.telemetry.addData("Back Wheel Velocity", robot.backLauncherWheels.getVelocity());
+        robot.telemetry.addData("Back Wheel Velocity", robot.launcherMotor.getVelocity());
         robot.telemetry.addData("Back Wheel Target Velocity", backTargetSpeed);
         robot.telemetry.addLine();
     }
@@ -158,8 +158,8 @@ public class FirstMeetOscarLauncher implements Launcher {
     }
 
     private void adjustForPollen() {
-        robot.frontLauncherServo.setPosition(1);
-        robot.backLauncherServo.setPosition(1);
+        //robot.frontLauncherServo.setPosition(1);
+        //robot.backLauncherServo.setPosition(1);
 
         robot.frontHoodServo.setPosition(findFrontHoodPollenPosition());
         robot.backHoodServo.setPosition(findBackHoodPollenPosition());
