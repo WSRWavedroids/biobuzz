@@ -7,18 +7,14 @@ import static org.firstinspires.ftc.teamcode.Core.Robot.DriveMode.PEDRO;
 import static org.firstinspires.ftc.teamcode.Core.Robot.DriveMode.STANDARD_ROBOT_CENTRIC;
 
 import com.bylazar.panels.Panels;
-import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Core.FireMode;
 import org.firstinspires.ftc.teamcode.Core.FramerateCalculator;
 import org.firstinspires.ftc.teamcode.Core.Robot;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Objects;
 
@@ -35,8 +31,8 @@ import java.util.Objects;
  * <p>
  */
 
-@TeleOp(name = "Full TeleOp", group = "Templates")
-public class OscarTeleOp extends OpMode {
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "Full TeleOp", group = "Templates")
+public class TeleOp extends OpMode {
 
     // This section tells the program all of the different pieces of hardware that are on our robot that we will use in the program.
     private ElapsedTime runtime = new ElapsedTime();
@@ -181,11 +177,11 @@ public class OscarTeleOp extends OpMode {
         if (gamepad2.rightBumperWasPressed()) {
             robot.launcher.fire(FireMode.WAIT_FOR_SECOND_FOR_SAFE);
         }
-
+        if (gamepad2.triangleWasPressed()) {
+            robot.launcher.revMotor();
+        }
         if (gamepad2.squareWasPressed()) {
-            robot.flipperLift.setPosition(0.7);
-        } else if (gamepad2.squareWasReleased()) {
-            robot.flipperLift.setPosition(0.75);
+            robot.launcher.cancelFiring();
         }
 
         if (robot.controlMode == STANDARD_ROBOT_CENTRIC) {
