@@ -49,6 +49,16 @@ public class FirstMeetOscarLauncher implements Launcher {
     }
 
     @Override
+    public void revMotor() {
+
+    }
+
+    @Override
+    public void cancelFiring() {
+
+    }
+
+    @Override
     public boolean isFiring() {
         return firing;
     }
