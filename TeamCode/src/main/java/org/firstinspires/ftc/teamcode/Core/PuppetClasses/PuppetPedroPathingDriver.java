@@ -99,7 +99,8 @@ public class PuppetPedroPathingDriver implements PedroPathingDriver {
 
     @Override
     public HiveSide findHiveZone() {
-        return null;
+        if (y >= 72) return SCORING;
+        else return AUDIENCE;
     }
 
     @Override

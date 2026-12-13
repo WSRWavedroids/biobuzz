@@ -27,11 +27,10 @@ public class StationaryFiringCalculator implements FiringDetailsCalculator {
 
     /**
      *
-     * @return The position of the nearest valid cell. If there is no valid cell, returns -1;
+     * @return The position of the nearest cell.
      */
     private Pose getHivePose() {
-        HiveSide currentHiveZone = robot.pedroPathingDriver.findValidHiveZone();
-        if (currentHiveZone == HiveSide.NONE) return -1;
+        HiveSide currentHiveZone = robot.pedroPathingDriver.findHiveZone();
         if (robot.alliance == BLUE) {
             return robot.pedroPathingDriver.findValidHiveZone().BLUE_POSE;
         } else {

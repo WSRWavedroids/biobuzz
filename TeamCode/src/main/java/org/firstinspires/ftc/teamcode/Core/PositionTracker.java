@@ -54,7 +54,7 @@ public class PositionTracker implements PedroPathingDriver {
     }
 
     @Override
-    public HiveSide findValidHiveZone() {
+    public HiveSide findValidHiveZone() { // TODO check this
          if (robot.alliance == BLUE) {
             if (currentPose.x() >= 84) {
                 if (currentPose.y() < currentPose.x() - 24) {
@@ -96,7 +96,8 @@ public class PositionTracker implements PedroPathingDriver {
 
     @Override
     public HiveSide findHiveZone() {
-        return null;
+        if (currentPose.y() >= 72) return SCORING;
+        else return AUDIENCE;
     }
 
     @Override
