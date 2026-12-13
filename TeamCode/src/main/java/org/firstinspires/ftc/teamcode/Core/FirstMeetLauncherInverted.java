@@ -55,7 +55,6 @@ public class FirstMeetLauncherInverted implements Launcher {
     public boolean isFiring() {
         return firing;
     }
-
     @Override
     public void update() {
         switch (currentState) {

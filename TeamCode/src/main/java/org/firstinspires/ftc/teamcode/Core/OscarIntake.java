@@ -28,11 +28,11 @@ public class OscarIntake implements Intake {
 
     public OscarIntake(Robot robot) {
         this.robot = robot;
-        frontColorSensors.add(robot.frontColorSensorOne);
+//        frontColorSensors.add(robot.frontColorSensorOne);
 //        frontColorSensors.add(robot.frontColorSensorTwo);
 //        frontColorSensors.add(robot.frontColorSensorThree);
 //        frontColorSensors.add(robot.frontColorSensorFour);
-        backColorSensors.add(robot.backColorSensorOne);
+//        backColorSensors.add(robot.backColorSensorOne);
 //        backColorSensors.add(robot.backColorSensorTwo);
 //        backColorSensors.add(robot.backColorSensorThree);
 //        backColorSensors.add(robot.backColorSensorFour);

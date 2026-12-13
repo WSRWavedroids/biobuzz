@@ -21,7 +21,6 @@ public class BasicIntake implements Intake {
     public void outtake() {
         robot.frontIntakeMotor.setPower(-0.5);
     }
-
     @Override
     public void stop() {
         robot.frontIntakeMotor.setPower(0);

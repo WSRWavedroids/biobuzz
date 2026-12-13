@@ -17,7 +17,6 @@ public class PuppetIntake implements Intake {
     public void outtake() {
 
     }
-
     @Override
     public void stop() {
 

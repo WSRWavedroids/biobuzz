@@ -39,6 +39,7 @@ import org.firstinspires.ftc.teamcode.Interfaces.Intake;
 import org.firstinspires.ftc.teamcode.Interfaces.Launcher;
 import org.firstinspires.ftc.teamcode.Interfaces.PedroPathingDriver;
 import org.firstinspires.ftc.teamcode.Interfaces.Storage;
+import org.firstinspires.ftc.teamcode.Interfaces.Turret;
 
 import java.util.List;
 
@@ -60,20 +61,14 @@ public class Robot {
 
     public Servo frontHoodServo;
     public Servo backHoodServo;
+    public Servo hoodServo;
 
     public ServoImplEx flipperLift;
 
     public DcMotorEx frontIntakeMotor;
     public DcMotorEx backIntakeMotor;
-
-    public ColorSensor frontColorSensorOne;
-    public ColorSensor frontColorSensorTwo;
-    public ColorSensor frontColorSensorThree;
-    public ColorSensor frontColorSensorFour;
-    public ColorSensor backColorSensorOne;
-    public ColorSensor backColorSensorTwo;
-    public ColorSensor backColorSensorThree;
-    public ColorSensor backColorSensorFour;
+    public DcMotorEx intakeTransferMotor;
+    public DcMotorEx uptakeMotor;
 
     public Telemetry telemetry;
 
@@ -94,6 +89,7 @@ public class Robot {
     public PedroPathingDriver pedroPathingDriver;
     public Storage storage;
     public FiringDetailsCalculator firingCalculator;
+    public Turret turret;
 
     public enum Alliance {
         BLUE(2), RED(1);
@@ -157,19 +153,14 @@ public class Robot {
         backLeftDrive = hardwareMap.get(DcMotorEx.class, "backLeftDrive");
         backRightDrive = hardwareMap.get(DcMotorEx.class, "backRightDrive");
 
-        frontLauncherWheels = hardwareMap.get(DcMotorEx.class, "frontLauncherMotor");
-        launcherMotor = hardwareMap.get(DcMotorEx.class, "backLauncherMotor");
+        launcherMotor = hardwareMap.get(DcMotorEx.class, "launcherMotor");
 
-        leftLauncherServo = hardwareMap.get(Servo.class, "leftLauncherServo");
-        rightLauncherServo = hardwareMap.get(Servo.class, "rightLauncherServo");
+        turretServo = hardwareMap.get(Servo.class, "TturretServo");
 
-        flipperLift = hardwareMap.get(ServoImplEx.class, "flipperServo");
+        hoodServo = hardwareMap.get(Servo.class, "hoodServo");
 
-        frontHoodServo = hardwareMap.get(Servo.class, "frontHoodServo");
-        backHoodServo = hardwareMap.get(Servo.class, "backHoodServo");
-
-        frontIntakeMotor = hardwareMap.get(DcMotorEx.class, "frontIntakeMotor");
-        backIntakeMotor = hardwareMap.get(DcMotorEx.class, "backIntakeMotor");
+        intakeTransferMotor = hardwareMap.get(DcMotorEx.class, "intakeTransferMotor");
+        uptakeMotor = hardwareMap.get(DcMotorEx.class, "uptakeMotor");
 
 //        frontColorSensorOne = hardwareMap.get(ColorSensor.class, "frontColorSensorOne");
 //        frontColorSensorTwo = hardwareMap.get(ColorSensor.class, "frontColorSensorTwo");
@@ -195,12 +186,12 @@ public class Robot {
         ballPathChain = new PuppetBallPathChain(this);
         elementPositionFinder = new PuppetElementPositionFinder(this);
         hiveTipDetector = new PuppetHiveTipDetector(this);
-        intake = new BasicIntake(this);
-        launcher = new SecondMeetOscarLauncher(this);
+        intake = new NewBotIntakeTester(this);
+        launcher = new NewbotLauncherTester(this);
         pedroPathingDriver = new PuppetPedroPathingDriver(this);
         storage = new PuppetStorage(this);
         firingCalculator = new StationaryFiringCalculator(this);
-
+        turret = new NewBotTurretTester(this);
 
 
 

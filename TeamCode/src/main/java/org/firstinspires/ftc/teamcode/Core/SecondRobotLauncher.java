@@ -82,6 +82,12 @@ public class SecondRobotLauncher implements Launcher {
                 }
                 break;
         }
+        if (isFiring()) {
+            robot.uptakeMotor.setPower(1);
+        }
+        else {
+            robot.uptakeMotor.setPower(-1);
+        }
     }
 
 

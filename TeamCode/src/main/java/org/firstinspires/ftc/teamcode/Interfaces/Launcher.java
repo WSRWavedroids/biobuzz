@@ -6,7 +6,6 @@ public interface Launcher {
     void fire(FireMode mode);
 
     boolean isFiring();
-
     void update();
 
     void addTelemetry();
