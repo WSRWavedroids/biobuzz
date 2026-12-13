@@ -2,9 +2,9 @@ package org.firstinspires.ftc.teamcode.Core;
 
 import org.firstinspires.ftc.teamcode.Interfaces.Intake;
 
-public class NewBotIntakeTester implements Intake {
+public class SecondRobotIntakeTester implements Intake {
     private Robot robot;
-    public NewBotIntakeTester(Robot robot) {
+    public SecondRobotIntakeTester(Robot robot) {
         this.robot = robot;
     }
     public static double intakeTransferSpeed = 0;

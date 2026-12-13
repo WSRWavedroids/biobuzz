@@ -52,6 +52,7 @@ public class Robot {
 
     public VoltageSensor voltageSensor;
 
+    @Deprecated
     public DcMotorEx frontLauncherWheels;
     public DcMotorEx launcherMotor;
 
@@ -63,9 +64,12 @@ public class Robot {
     public Servo backHoodServo;
     public Servo hoodServo;
 
+    @Deprecated
     public ServoImplEx flipperLift;
 
+    @Deprecated
     public DcMotorEx frontIntakeMotor;
+    @Deprecated
     public DcMotorEx backIntakeMotor;
     public DcMotorEx intakeTransferMotor;
     public DcMotorEx uptakeMotor;
@@ -182,26 +186,24 @@ public class Robot {
                 )
         );
 
-
         ballPathChain = new PuppetBallPathChain(this);
         elementPositionFinder = new PuppetElementPositionFinder(this);
         hiveTipDetector = new PuppetHiveTipDetector(this);
-        intake = new NewBotIntakeTester(this);
-        launcher = new NewbotLauncherTester(this);
+        intake = new BasicIntake(this);
+        launcher = new SecondRobotLauncherTester(this);
         pedroPathingDriver = new PuppetPedroPathingDriver(this);
         storage = new PuppetStorage(this);
         firingCalculator = new StationaryFiringCalculator(this);
-        turret = new NewBotTurretTester(this);
+        turret = new SecondRobotTurretTester(this);
 
 
 
         // This section sets the direction of all of the motors. Depending on the motor, this may change later in the program.
-        frontLeftDrive.setDirection(REVERSE);
-        frontRightDrive.setDirection(FORWARD);
-        backLeftDrive.setDirection(REVERSE);
-        backRightDrive.setDirection(FORWARD);
+        frontLeftDrive.setDirection(FORWARD);
+        frontRightDrive.setDirection(REVERSE);
+        backLeftDrive.setDirection(FORWARD);
+        backRightDrive.setDirection(REVERSE);
 
-        frontLauncherWheels.setDirection(REVERSE);
         launcherMotor.setDirection(FORWARD);
 
         // This tells the motors to chill when we're not powering them.
@@ -209,8 +211,6 @@ public class Robot {
         backLeftDrive.setZeroPowerBehavior(BRAKE);
         backRightDrive.setZeroPowerBehavior(BRAKE);
         frontLeftDrive.setZeroPowerBehavior(BRAKE);
-
-        flipperLift.setPwmRange(new PwmControl.PwmRange(500, 2500));
 
 
         //This is new..

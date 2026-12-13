@@ -7,12 +7,12 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import org.firstinspires.ftc.teamcode.Interfaces.Launcher;
 
 @Configurable
-public class NewbotLauncherTester implements Launcher {
+public class SecondRobotLauncherTester implements Launcher {
     private Robot robot;
     private final int TICKS_PER_ROTATION = 28;
 
 
-    public NewbotLauncherTester(Robot robot) {
+    public SecondRobotLauncherTester(Robot robot) {
         this.robot = robot;
     }
     public static double launcherSpeed = 0, p = 500, i = 0, d = 0, f = 20, uptakeSpeed = 0;
@@ -23,6 +23,17 @@ public class NewbotLauncherTester implements Launcher {
     public void fire(FireMode mode) {
 
     }
+
+    @Override
+    public void revMotor() {
+
+    }
+
+    @Override
+    public void cancelFiring() {
+
+    }
+
     @Override
     public boolean isFiring() {
         return isFiring;

@@ -31,7 +31,7 @@ public class SecondRobotLauncher implements Launcher {
     public void revMotor() {
         double distanceToCell = robot.firingCalculator.findDistanceToHive();
         setMotorVelocity(findMotorSpeed(distanceToCell));
-        robot.backHoodServo.setPosition(findFiringAngle(distanceToCell));
+        robot.hoodServo.setPosition(findFiringAngle(distanceToCell));
     }
 
     @Override

@@ -148,9 +148,6 @@ public class TeleOp extends OpMode {
         gamepad1.setLedColor(0, 0, 255, 10);
         gamepad2.setLedColor(0, 0, 255, 10);
 
-
-        robot.flipperLift.setPosition(0.8);
-
         robot.enableBrakes();
     }
 

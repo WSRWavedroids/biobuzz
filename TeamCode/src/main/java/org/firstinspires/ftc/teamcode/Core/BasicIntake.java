@@ -13,17 +13,17 @@ public class BasicIntake implements Intake {
 
     @Override
     public void intake() {
-        robot.frontIntakeMotor.setPower(0.75);
+        robot.intakeTransferMotor.setPower(1);
 
     }
 
     @Override
     public void outtake() {
-        robot.frontIntakeMotor.setPower(-0.5);
+        robot.intakeTransferMotor.setPower(-1);
     }
     @Override
     public void stop() {
-        robot.frontIntakeMotor.setPower(0);
+        robot.intakeTransferMotor.setPower(0);
     }
 
     @Override
