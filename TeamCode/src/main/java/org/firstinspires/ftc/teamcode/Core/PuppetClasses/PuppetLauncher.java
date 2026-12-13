@@ -18,6 +18,16 @@ public class PuppetLauncher implements Launcher {
     }
 
     @Override
+    public void revMotor() {
+
+    }
+
+    @Override
+    public void cancelFiring() {
+
+    }
+
+    @Override
     public boolean isFiring() {
         return isFiring;
     }

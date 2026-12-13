@@ -28,6 +28,19 @@ public class SecondRobotLauncher implements Launcher {
     }
 
     @Override
+    public void revMotor() {
+        double distanceToCell = robot.firingCalculator.findDistanceToHive();
+        setMotorVelocity(findMotorSpeed(distanceToCell));
+        robot.backHoodServo.setPosition(findFiringAngle(distanceToCell));
+    }
+
+    @Override
+    public void cancelFiring() {
+        reset();
+        currentState = READY;
+    }
+
+    @Override
     public boolean isFiring() {
         return false;
     }
@@ -98,27 +111,27 @@ public class SecondRobotLauncher implements Launcher {
     private void startRevvingMotor() {
         firing = true;
 
-        targetSpeed = findMotorSpeed(robot.firingCalculator.findDistanceToHive());
-
-        robot.launcherMotor.setVelocity(findFiringAngle());
-
-        robot.backHoodServo.setPosition(0.15);
+        revMotor();
 
         timerStartTime = robot.runtime.seconds();
         currentState = LauncherState.REVVING_MOTOR;
     }
 
+    private void setMotorVelocity(double velocity) {
+        targetSpeed = velocity;
+        robot.launcherMotor.setVelocity(velocity);
+    }
+
     private double findMotorSpeed(double distance) {
         return 0; // TODO
     }
-    private double findFiringAngle() {
+    private double findFiringAngle(double distance) {
         return 0.5;
     }
 
     private void reset() {
         robot.intake.stop();
-        targetSpeed = 0;
-        robot.launcherMotor.setVelocity(0);
+        setMotorVelocity(0);
         firing = false;
 
     }

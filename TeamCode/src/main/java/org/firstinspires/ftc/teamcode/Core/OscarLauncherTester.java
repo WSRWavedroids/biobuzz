@@ -29,6 +29,17 @@ public class OscarLauncherTester implements Launcher {
     public void fire(FireMode mode) {
 
     }
+
+    @Override
+    public void revMotor() {
+
+    }
+
+    @Override
+    public void cancelFiring() {
+
+    }
+
     @Override
     public boolean isFiring() {
         return isFiring;
