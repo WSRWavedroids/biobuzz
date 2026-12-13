@@ -14,6 +14,7 @@ public interface PedroPathingDriver {
     Pose getPosition();
     boolean safeToFire();
     Path makePathToPose(Pose targetPose);
+    HiveSide findValidHiveZone();
     HiveSide findHiveZone();
     double findDistanceToHive();
 

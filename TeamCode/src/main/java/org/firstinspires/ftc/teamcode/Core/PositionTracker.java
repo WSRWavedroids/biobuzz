@@ -54,7 +54,7 @@ public class PositionTracker implements PedroPathingDriver {
     }
 
     @Override
-    public HiveSide findHiveZone() {
+    public HiveSide findValidHiveZone() {
          if (robot.alliance == BLUE) {
             if (currentPose.x() >= 84) {
                 if (currentPose.y() < currentPose.x() - 24) {
@@ -95,20 +95,27 @@ public class PositionTracker implements PedroPathingDriver {
     }
 
     @Override
+    public HiveSide findHiveZone() {
+        return null;
+    }
+
+    @Override
+    @Deprecated
     public double findDistanceToHive() {
         Pose hivePose;
         if (robot.alliance == BLUE) {
-            hivePose = findHiveZone().BLUE_POSE;
+            hivePose = findValidHiveZone().BLUE_POSE;
         } else {
-            hivePose = findHiveZone().RED_POSE;
+            hivePose = findValidHiveZone().RED_POSE;
         }
 
         return currentPose.distance(hivePose);
     }
 
     @Override
+    @Deprecated
     public Robot.FrontBack findHiveFacingDirection() {
-        HiveSide side = findHiveZone();
+        HiveSide side = findValidHiveZone();
         double heading = currentPose.heading();
         if (side == SCORING) {
             heading += Math.PI;

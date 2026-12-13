@@ -57,7 +57,7 @@ public class PuppetPedroPathingDriver implements PedroPathingDriver {
     }
 
     @Override
-    public HiveSide findHiveZone() {
+    public HiveSide findValidHiveZone() {
         if (robot.alliance == BLUE) {
             if (x >= 84) {
                 if (y < x - 24) {
@@ -98,10 +98,15 @@ public class PuppetPedroPathingDriver implements PedroPathingDriver {
     }
 
     @Override
+    public HiveSide findHiveZone() {
+        return null;
+    }
+
+    @Override
     public double findDistanceToHive() {
         double hiveX;
         double hiveY;
-        HiveSide hiveZone = findHiveZone();
+        HiveSide hiveZone = findValidHiveZone();
 
         if (robot.alliance == BLUE) {
             hiveX = hiveZone.BLUE_X;
@@ -116,7 +121,7 @@ public class PuppetPedroPathingDriver implements PedroPathingDriver {
 
     @Override
     public Robot.FrontBack findHiveFacingDirection() {
-        HiveSide side = findHiveZone();
+        HiveSide side = findValidHiveZone();
         double heading = PuppetPedroPathingDriver.heading;
         if (side == SCORING) {
             heading += Math.PI;
