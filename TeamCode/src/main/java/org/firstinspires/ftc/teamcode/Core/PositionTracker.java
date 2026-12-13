@@ -44,11 +44,6 @@ public class PositionTracker implements PedroPathingDriver {
     }
 
     @Override
-    public boolean safeToFire() {
-        return false;
-    }
-
-    @Override
     public Path makePathToPose(Pose targetPose) {
         return null;
     }
@@ -110,23 +105,6 @@ public class PositionTracker implements PedroPathingDriver {
         }
 
         return currentPose.distance(hivePose);
-    }
-
-    @Override
-    @Deprecated
-    public Robot.FrontBack findHiveFacingDirection() {
-        HiveSide side = findValidHiveZone();
-        double heading = currentPose.heading();
-        if (side == SCORING) {
-            heading += Math.PI;
-        }
-        heading = Angle.normalize(heading);
-        if (heading >= 0) {
-            return FRONT;
-        } else {
-            return BACK;
-        }
-
     }
 
     @Override

@@ -41,11 +41,6 @@ public class PuppetPedroPathingDriver implements PedroPathingDriver {
     }
 
     @Override
-    public boolean safeToFire() {
-        return safeToFire;
-    }
-
-    @Override
     public Pose getPosition() {
         return new Pose(x, y, heading);
     }
@@ -117,21 +112,6 @@ public class PuppetPedroPathingDriver implements PedroPathingDriver {
         }
 
         return Math.sqrt(Math.pow(x - hiveX, 2) + Math.pow(y - hiveY, 2));
-    }
-
-    @Override
-    public Robot.FrontBack findHiveFacingDirection() {
-        HiveSide side = findValidHiveZone();
-        double heading = PuppetPedroPathingDriver.heading;
-        if (side == SCORING) {
-            heading += Math.PI;
-        }
-        heading = Angle.normalize(heading);
-        if (heading >= 0) {
-            return FRONT;
-        } else {
-            return BACK;
-        }
     }
 
     @Override
