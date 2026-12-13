@@ -155,7 +155,7 @@ public class Robot {
 
         launcherMotor = hardwareMap.get(DcMotorEx.class, "launcherMotor");
 
-        turretServo = hardwareMap.get(Servo.class, "TturretServo");
+        turretServo = hardwareMap.get(Servo.class, "turretServo");
 
         hoodServo = hardwareMap.get(Servo.class, "hoodServo");
 

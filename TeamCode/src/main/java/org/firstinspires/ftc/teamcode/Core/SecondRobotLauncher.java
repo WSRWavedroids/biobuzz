@@ -15,7 +15,7 @@ public class SecondRobotLauncher implements Launcher {
     private double timerStartTime = 0;
 
     private static final double TOLERANCE = 25;
-    private static final double LAUNCH_THRESHOLD = 50;
+    private static final double LAUNCH_THRESHOLD = 80;
     private static final double LAUNCHER_DONE_TIME_SECONDS = 3;
 
     public SecondRobotLauncher(Robot robot) {
@@ -49,6 +49,7 @@ public class SecondRobotLauncher implements Launcher {
     public void update() {
         switch (currentState) {
             case READY:
+                robot.uptakeMotor.setPower(-1);
                 switch (fireMode) {
                     case NOT_FIRING:
                         break;
@@ -81,6 +82,7 @@ public class SecondRobotLauncher implements Launcher {
             case REVVING_MOTOR:
                 if (Math.abs(robot.frontLauncherWheels.getVelocity() - targetSpeed) <= TOLERANCE) {
                     robot.intake.intake();
+                    robot.uptakeMotor.setPower(1);
                     timerStartTime = robot.runtime.seconds();
                     currentState = LAUNCHING;
                 }
@@ -94,12 +96,6 @@ public class SecondRobotLauncher implements Launcher {
                     currentState = READY;
                 }
                 break;
-        }
-        if (isFiring()) {
-            robot.uptakeMotor.setPower(1);
-        }
-        else {
-            robot.uptakeMotor.setPower(-1);
         }
     }
 
