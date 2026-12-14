@@ -75,7 +75,7 @@ public class TeleOp extends OpMode {
         robot = new Robot(hardwareMap, telemetry, this);
 
         robot.controlMode = STANDARD_ROBOT_CENTRIC;
-        imu = hardwareMap.get(IMU.class, "imu");
+//        imu = hardwareMap.get(IMU.class, "imu"); //TODO What is this for
 
         robot.panels = Panels.INSTANCE;
 
@@ -155,7 +155,6 @@ public class TeleOp extends OpMode {
      * Code to run REPEATEDLY after the driver hits PLAY but before they hit STOP
      */
     public void loop() {
-
         robot.update();
 
         //So Begins the input chain. At least try a bit to organize by driver

@@ -10,6 +10,7 @@ import com.bylazar.panels.Panels;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
@@ -73,6 +74,8 @@ public class Robot {
     public DcMotorEx backIntakeMotor;
     public DcMotorEx intakeTransferMotor;
     public DcMotorEx uptakeMotor;
+
+    public GoBildaPinpointDriver pinpoint;
 
     public Telemetry telemetry;
 
@@ -166,6 +169,8 @@ public class Robot {
         intakeTransferMotor = hardwareMap.get(DcMotorEx.class, "intakeTransferMotor");
         uptakeMotor = hardwareMap.get(DcMotorEx.class, "uptakeMotor");
 
+        pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+
 //        frontColorSensorOne = hardwareMap.get(ColorSensor.class, "frontColorSensorOne");
 //        frontColorSensorTwo = hardwareMap.get(ColorSensor.class, "frontColorSensorTwo");
 //        frontColorSensorThree = hardwareMap.get(ColorSensor.class, "frontColorSensorThree");
@@ -204,7 +209,7 @@ public class Robot {
         backLeftDrive.setDirection(FORWARD);
         backRightDrive.setDirection(REVERSE);
 
-        launcherMotor.setDirection(FORWARD);
+        launcherMotor.setDirection(REVERSE); // Needs to be reversed
 
         // This tells the motors to chill when we're not powering them.
         frontRightDrive.setZeroPowerBehavior(BRAKE);
