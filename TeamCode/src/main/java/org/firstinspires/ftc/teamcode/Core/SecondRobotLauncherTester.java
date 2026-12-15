@@ -15,7 +15,7 @@ public class SecondRobotLauncherTester implements Launcher {
     public SecondRobotLauncherTester(Robot robot) {
         this.robot = robot;
     }
-    public static double launcherSpeed = 0, p = 600, i = 0.5, d = 0, f = 12.8, uptakeSpeed = 0;
+    public static double launcherSpeed = 0, p = 350, i = 0, d = 0, f = 16, uptakeSpeed = 0;
     public static boolean isFiring;
     public static double hoodPosition = 0.9;
     public static boolean stopLauncher = false;

@@ -210,6 +210,7 @@ public class Robot {
         backRightDrive.setDirection(REVERSE);
 
         launcherMotor.setDirection(REVERSE); // Needs to be reversed
+        uptakeMotor.setDirection(REVERSE);
 
         // This tells the motors to chill when we're not powering them.
         frontRightDrive.setZeroPowerBehavior(BRAKE);
@@ -237,6 +238,7 @@ public class Robot {
         launcher.update();
         pedroPathingDriver.update();
         storage.update();
+        turret.update();
 
         telemetry.update();
         panelsTelemetry.update();
