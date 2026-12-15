@@ -1,7 +1,10 @@
 package org.firstinspires.ftc.teamcode.Core;
 
+import com.bylazar.configurables.annotations.Configurable;
+
 import org.firstinspires.ftc.teamcode.Interfaces.Intake;
 
+@Configurable
 public class SecondRobotIntakeTester implements Intake {
     private Robot robot;
     public SecondRobotIntakeTester(Robot robot) {

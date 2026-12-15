@@ -1,7 +1,10 @@
 package org.firstinspires.ftc.teamcode.Core;
 
+import com.bylazar.configurables.annotations.Configurable;
+
 import org.firstinspires.ftc.teamcode.Interfaces.Turret;
 
+@Configurable
 public class SecondRobotTurretTester implements Turret {
     private Robot robot;
     public SecondRobotTurretTester(Robot robot) {
