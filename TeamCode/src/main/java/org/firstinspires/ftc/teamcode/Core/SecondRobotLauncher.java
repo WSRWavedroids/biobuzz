@@ -3,11 +3,14 @@ package org.firstinspires.ftc.teamcode.Core;
 import static org.firstinspires.ftc.teamcode.Core.FireMode.*;
 import static org.firstinspires.ftc.teamcode.Core.SecondRobotLauncher.LauncherState.*;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+
 import org.firstinspires.ftc.teamcode.Interfaces.Launcher;
 
 public class SecondRobotLauncher implements Launcher {
     private Robot robot;
-    enum LauncherState {READY, WAIT_SECOND_FOR_SAFE, REVVING_MOTOR, LAUNCHING}
+    enum LauncherState {READY, WAIT_SECOND_FOR_SAFE, REVVING_MOTOR, LAUNCHING, STALL_DETECTED}
     private LauncherState currentState = LauncherState.READY;
     private FireMode fireMode = NOT_FIRING;
     private boolean firing = false;
@@ -15,11 +18,12 @@ public class SecondRobotLauncher implements Launcher {
     private double timerStartTime = 0;
 
     private static final double TOLERANCE = 25;
-    private static final double LAUNCH_THRESHOLD = 80;
-    private static final double LAUNCHER_DONE_TIME_SECONDS = 3;
+    private static final double LAUNCH_THRESHOLD = -40;
+    private static final double LAUNCHER_DONE_TIME_SECONDS = 1;
 
     public SecondRobotLauncher(Robot robot) {
         this.robot = robot;
+        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(35, 0, 0, 14.5));
     }
 
     @Override
@@ -49,7 +53,7 @@ public class SecondRobotLauncher implements Launcher {
     public void update() {
         switch (currentState) {
             case READY:
-                robot.uptakeMotor.setPower(-1);
+                robot.uptakeMotor.setVelocity(-1600);
                 switch (fireMode) {
                     case NOT_FIRING:
                         break;
@@ -80,20 +84,31 @@ public class SecondRobotLauncher implements Launcher {
                 }
                 break;
             case REVVING_MOTOR:
-                if (Math.abs(robot.frontLauncherWheels.getVelocity() - targetSpeed) <= TOLERANCE) {
+                if (Math.abs(robot.launcherMotor.getVelocity() - targetSpeed) <= TOLERANCE) {
                     robot.intake.intake();
-                    robot.uptakeMotor.setPower(1);
+                    robot.uptakeMotor.setVelocity(1600);
                     timerStartTime = robot.runtime.seconds();
                     currentState = LAUNCHING;
                 }
                 break;
             case LAUNCHING:
-                if (robot.frontLauncherWheels.getVelocity() - targetSpeed <= LAUNCH_THRESHOLD) {
+                if (robot.launcherMotor.getVelocity() - targetSpeed <= LAUNCH_THRESHOLD) {
                     robot.intake.stop();
+                    robot.uptakeMotor.setVelocity(-1600);
                     currentState = REVVING_MOTOR;
                 } else if (robot.runtime.seconds() - timerStartTime >= LAUNCHER_DONE_TIME_SECONDS) {
                     reset();
                     currentState = READY;
+                } else if (Math.abs(robot.uptakeMotor.getVelocity()) <= 100 && robot.runtime.seconds() - timerStartTime >= 0.5) {
+                    // This detects if the uptake motor has jammed and unjams it.
+                    robot.uptakeMotor.setVelocity(-1000);
+                    timerStartTime = robot.runtime.seconds();
+                    currentState = STALL_DETECTED;
+                }
+                break;
+            case STALL_DETECTED:
+                if (robot.runtime.seconds() - timerStartTime >= 0.5) {
+                    currentState = REVVING_MOTOR;
                 }
                 break;
         }
@@ -103,7 +118,12 @@ public class SecondRobotLauncher implements Launcher {
 
     @Override
     public void addTelemetry() {
-
+        robot.telemetry.addLine("Launcher:");
+        robot.telemetry.addData("Launcher Velocity", robot.launcherMotor.getVelocity());
+        robot.telemetry.addData("Launcher Target Velocity", targetSpeed);
+        robot.telemetry.addData("Uptake Velocity", robot.uptakeMotor.getVelocity());
+        robot.telemetry.addData("State", currentState);
+        robot.telemetry.addLine();
     }
 
     private boolean isSafeToFire() {
@@ -125,10 +145,10 @@ public class SecondRobotLauncher implements Launcher {
     }
 
     private double findMotorSpeed(double distance) {
-        return 0; // TODO
+        return 1050;
     }
     private double findFiringAngle(double distance) {
-        return 0.5;
+        return 0;
     }
 
     private void reset() {

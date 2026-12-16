@@ -32,7 +32,7 @@ public class BasicIntake implements Intake {
     @Override
     public void addTelemetry() {
         robot.telemetry.addLine("Intake:");
-        robot.telemetry.addData("Intake Motor Speed", robot.frontIntakeMotor.getVelocity());
+        robot.telemetry.addData("Intake Motor Speed", robot.intakeTransferMotor.getVelocity());
         robot.telemetry.addLine();
     }
 }

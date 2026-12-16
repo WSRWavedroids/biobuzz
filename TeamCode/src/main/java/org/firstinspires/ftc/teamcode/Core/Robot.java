@@ -194,7 +194,7 @@ public class Robot {
         ballPathChain = new PuppetBallPathChain(this);
         elementPositionFinder = new PuppetElementPositionFinder(this);
         hiveTipDetector = new PuppetHiveTipDetector(this);
-        intake = new SecondRobotIntakeTester(this);
+        intake = new BasicIntake(this);
         launcher = new SecondRobotLauncherTester(this);
         pedroPathingDriver = new PuppetPedroPathingDriver(this);
         storage = new PuppetStorage(this);
@@ -218,6 +218,7 @@ public class Robot {
         backRightDrive.setZeroPowerBehavior(BRAKE);
         frontLeftDrive.setZeroPowerBehavior(BRAKE);
 
+        uptakeMotor.setMode(RUN_USING_ENCODER);
 
         //This is new..
         telemetry.addData("Status", "Initialized");
