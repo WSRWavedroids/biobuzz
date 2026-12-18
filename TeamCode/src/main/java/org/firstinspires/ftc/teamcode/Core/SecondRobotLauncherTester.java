@@ -15,10 +15,12 @@ public class SecondRobotLauncherTester implements Launcher {
     public SecondRobotLauncherTester(Robot robot) {
         this.robot = robot;
     }
-    public static double launcherSpeed = 0, p = 100, i = 0, d = 0, f = 14.5, uptakeSpeed = 0;
+    public static double launcherSpeed = 0, p = 225, i = 0, d = 0, f = 15;
     public static boolean isFiring;
     public static double hoodPosition = 0.9;
     public static boolean stopLauncher = false;
+    public static int uptakeSpeed = 0;
+
     @Override
     public void fire(FireMode mode) {
 

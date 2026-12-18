@@ -23,7 +23,7 @@ public class SecondRobotLauncher implements Launcher {
 
     public SecondRobotLauncher(Robot robot) {
         this.robot = robot;
-        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(100, 0, 0, 14.5));
+        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(225, 0, 0, 15));
     }
 
     @Override
@@ -53,7 +53,7 @@ public class SecondRobotLauncher implements Launcher {
     public void update() {
         switch (currentState) {
             case READY:
-                robot.uptakeMotor.setVelocity(-1600);
+                robot.uptakeMotor.setVelocity(-1500);
                 switch (fireMode) {
                     case NOT_FIRING:
                         break;
@@ -86,7 +86,7 @@ public class SecondRobotLauncher implements Launcher {
             case REVVING_MOTOR:
                 if (Math.abs(robot.launcherMotor.getVelocity() - targetSpeed) <= TOLERANCE) {
                     robot.intake.intake();
-                    robot.uptakeMotor.setVelocity(1600);
+                    robot.uptakeMotor.setVelocity(1500);
                     timerStartTime = robot.runtime.seconds();
                     currentState = LAUNCHING;
                 }
@@ -94,7 +94,7 @@ public class SecondRobotLauncher implements Launcher {
             case LAUNCHING:
                 if (robot.launcherMotor.getVelocity() - targetSpeed <= LAUNCH_THRESHOLD) {
                     robot.intake.stop();
-                    robot.uptakeMotor.setVelocity(-1600);
+                    robot.uptakeMotor.setVelocity(-1500);
                     currentState = REVVING_MOTOR;
                 } else if (robot.runtime.seconds() - timerStartTime >= LAUNCHER_DONE_TIME_SECONDS) {
                     reset();
@@ -145,7 +145,7 @@ public class SecondRobotLauncher implements Launcher {
     }
 
     private double findMotorSpeed(double distance) {
-        return 1050;
+        return 1080;
     }
     private double findFiringAngle(double distance) {
         return 0;
