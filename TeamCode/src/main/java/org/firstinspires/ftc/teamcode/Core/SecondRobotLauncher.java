@@ -23,7 +23,7 @@ public class SecondRobotLauncher implements Launcher {
 
     public SecondRobotLauncher(Robot robot) {
         this.robot = robot;
-        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(35, 0, 0, 14.5));
+        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(100, 0, 0, 14.5));
     }
 
     @Override

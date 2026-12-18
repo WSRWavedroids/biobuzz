@@ -195,7 +195,7 @@ public class Robot {
         elementPositionFinder = new PuppetElementPositionFinder(this);
         hiveTipDetector = new PuppetHiveTipDetector(this);
         intake = new BasicIntake(this);
-        launcher = new SecondRobotLauncherTester(this);
+        launcher = new SecondRobotLauncher(this);
         pedroPathingDriver = new PuppetPedroPathingDriver(this);
         storage = new PuppetStorage(this);
         firingCalculator = new StationaryFiringCalculator(this);
