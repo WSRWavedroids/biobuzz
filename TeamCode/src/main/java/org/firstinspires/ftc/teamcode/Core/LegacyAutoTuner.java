@@ -53,7 +53,7 @@ public class LegacyAutoTuner {
      * @param auto The AutonomousPLUS object the auto is using. Used to import things like the
      *             hardware map and the move() function.
      */
-    public static void findNextDistance(AutonomousPLUS auto) {
+    public static void findNextDistanceLoop(AutonomousPLUS auto) {
         while (true) {
             if (direction != null) {
                 auto.tentativeMove(direction, distance);
@@ -63,5 +63,16 @@ public class LegacyAutoTuner {
                 return;
             }
         }
+    }
+
+    public static void findNextDistance(AutonomousPLUS auto) {
+        if (direction != null) {
+            auto.tentativeMove(direction, distance);
+        }
+        if (done && auto.checkMovement()) {
+            done = false;
+            return;
+        }
+
     }
 }

@@ -46,7 +46,7 @@ public class SecondRobotLauncher implements Launcher {
 
     @Override
     public boolean isFiring() {
-        return false;
+        return firing;
     }
 
     @Override

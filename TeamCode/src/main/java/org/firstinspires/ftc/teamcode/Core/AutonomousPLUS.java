@@ -30,7 +30,7 @@ public class AutonomousPLUS {
      * The speed of the robot, expressed as potential motor power from 0-1. Make sure this is set on
      * a per-opmode basis.
      */
-    public double speed;
+    public double speed = 1;
 
     public AutonomousPLUS(Robot robot) {
         this.robot = robot;

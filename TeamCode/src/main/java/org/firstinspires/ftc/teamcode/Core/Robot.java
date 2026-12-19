@@ -9,6 +9,7 @@ import android.annotation.SuppressLint;
 import com.bylazar.panels.Panels;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
+import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
@@ -240,6 +241,7 @@ public class Robot {
         pedroPathingDriver.update();
         storage.update();
         turret.update();
+        Scheduler.execute();
 
         telemetry.update();
         panelsTelemetry.update();
@@ -307,51 +309,51 @@ public class Robot {
 
         switch (direction) {
             case RIGHT:
-                frontLeftDrive.setTargetPosition(-ticks + frontLeftPos);
-                frontRightDrive.setTargetPosition(ticks + frontRightPos);
-                backLeftDrive.setTargetPosition(ticks + backLeftPos);
-                backRightDrive.setTargetPosition(-ticks + backRightPos);
+                frontLeftDrive.setTargetPosition(ticks + frontLeftPos);
+                frontRightDrive.setTargetPosition(-ticks + frontRightPos);
+                backLeftDrive.setTargetPosition(-ticks + backLeftPos);
+                backRightDrive.setTargetPosition(ticks + backRightPos);
                 break;
             case LEFT:
-                frontLeftDrive.setTargetPosition(ticks + frontLeftPos);
-                frontRightDrive.setTargetPosition(-ticks + frontRightPos);
-                backLeftDrive.setTargetPosition(-ticks + backLeftPos);
-                backRightDrive.setTargetPosition(ticks + backRightPos);
+                frontLeftDrive.setTargetPosition(-ticks + frontLeftPos);
+                frontRightDrive.setTargetPosition(ticks + frontRightPos);
+                backLeftDrive.setTargetPosition(ticks + backLeftPos);
+                backRightDrive.setTargetPosition(-ticks + backRightPos);
                 break;
             case FORWARD:
-                frontLeftDrive.setTargetPosition(-ticks + frontLeftPos);
-                frontRightDrive.setTargetPosition(-ticks + frontRightPos);
-                backLeftDrive.setTargetPosition(-ticks + backLeftPos);
-                backRightDrive.setTargetPosition(-ticks + backRightPos);
+                frontLeftDrive.setTargetPosition(ticks + frontLeftPos);
+                frontRightDrive.setTargetPosition(ticks + frontRightPos);
+                backLeftDrive.setTargetPosition(ticks + backLeftPos);
+                backRightDrive.setTargetPosition(ticks + backRightPos);
                 break;
             case BACKWARD:
-                frontLeftDrive.setTargetPosition(ticks + frontLeftPos);
-                frontRightDrive.setTargetPosition(ticks + frontRightPos);
-                backLeftDrive.setTargetPosition(ticks + backLeftPos);
-                backRightDrive.setTargetPosition(ticks + backRightPos);
+                frontLeftDrive.setTargetPosition(-ticks + frontLeftPos);
+                frontRightDrive.setTargetPosition(-ticks + frontRightPos);
+                backLeftDrive.setTargetPosition(-ticks + backLeftPos);
+                backRightDrive.setTargetPosition(-ticks + backRightPos);
                 break;
             case TURN_RIGHT:
-                frontLeftDrive.setTargetPosition(-ticks + frontLeftPos);
-                frontRightDrive.setTargetPosition(ticks + frontRightPos);
-                backLeftDrive.setTargetPosition(-ticks + backLeftPos);
-                backRightDrive.setTargetPosition(ticks + backRightPos);
-                break;
-            case TURN_LEFT:
                 frontLeftDrive.setTargetPosition(ticks + frontLeftPos);
                 frontRightDrive.setTargetPosition(-ticks + frontRightPos);
                 backLeftDrive.setTargetPosition(ticks + backLeftPos);
                 backRightDrive.setTargetPosition(-ticks + backRightPos);
                 break;
-            case DIAGONAL_RIGHT:
+            case TURN_LEFT:
                 frontLeftDrive.setTargetPosition(-ticks + frontLeftPos);
+                frontRightDrive.setTargetPosition(ticks + frontRightPos);
+                backLeftDrive.setTargetPosition(-ticks + backLeftPos);
+                backRightDrive.setTargetPosition(ticks + backRightPos);
+                break;
+            case DIAGONAL_RIGHT:
+                frontLeftDrive.setTargetPosition(ticks + frontLeftPos);
                 frontRightDrive.setPower(frontRightPos);
                 backLeftDrive.setPower(backLeftPos);
-                backRightDrive.setTargetPosition(-ticks + backRightPos);
+                backRightDrive.setTargetPosition(ticks + backRightPos);
                 break;
             case DIAGONAL_LEFT:
                 frontLeftDrive.setPower(frontLeftPos);
-                frontRightDrive.setTargetPosition(-ticks + frontRightPos);
-                backLeftDrive.setTargetPosition(-ticks + backLeftPos);
+                frontRightDrive.setTargetPosition(ticks + frontRightPos);
+                backLeftDrive.setTargetPosition(ticks + backLeftPos);
                 backRightDrive.setPower(backRightPos);
                 break;
         }

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Autos;
 
+import static org.firstinspires.ftc.teamcode.Core.Robot.MoveDirection.FORWARD;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -35,17 +37,7 @@ public class Unpark extends LinearOpMode {
 
         //The code to run once play has been pressed goes here.
 
-        robot.frontLeftDrive.setPower(1);
-        robot.backLeftDrive.setPower(1);
-        robot.frontRightDrive.setPower(1);
-        robot.backRightDrive.setPower(1);
-
-        sleep(500);
-
-        robot.frontLeftDrive.setPower(0);
-        robot.backLeftDrive.setPower(0);
-        robot.frontRightDrive.setPower(0);
-        robot.backRightDrive.setPower(0);
+        auto.moveAndStall(FORWARD, 900, 0);
     }
 }
 

@@ -26,10 +26,10 @@ public class IvyLauncher implements Launcher {
     public IvyLauncher(Robot robot) {
         this.robot = robot;
 
-        Command revMotor = Command.build()
-                .setStart(this::revMotor)
-                .setDone(() -> robot.frontLauncherWheels.withinTolerance() && robot.backLauncherWheels.withinTolerance())
-                .requiring(robot.frontLauncherWheels, robot.backLauncherWheels);
+//        Command revMotor = Command.build()
+////                .setStart(this::revMotor)
+////                .setDone(() -> robot.frontLauncherWheels.withinTolerance() && robot.backLauncherWheels.withinTolerance())
+//                .requiring(robot.frontLauncherWheels, robot.backLauncherWheels);
 
         Command lift = instant(this::lift);
 
@@ -39,7 +39,7 @@ public class IvyLauncher implements Launcher {
 
 
         Command launcherSequence = sequential(
-                revMotor,
+//                revMotor,
                 lift,
                 waitMs(NECTAR_FIRE_TIME * 1000),
                 adjustForPollen,
@@ -76,19 +76,34 @@ public class IvyLauncher implements Launcher {
     }
 
     @Override
+    public void revMotor() {
+
+    }
+
+    @Override
     public boolean isFiring() {
         return fireNow.isScheduled() || fireWithinSecond.isScheduled() || fireWhenSafe.isScheduled();
     }
 
     @Override
     public void update() {
-        robot.frontLauncherWheels.runCalledPID(frontTargetSpeed);
-        robot.backLauncherWheels.runCalledPID(backTargetSpeed);
+//        robot.frontLauncherWheels.runCalledPID(frontTargetSpeed);
+//        robot.backLauncherWheels.runCalledPID(backTargetSpeed);
     }
 
-    private void revMotor() {
+    @Override
+    public void addTelemetry() {
+
+    }
+
+    private void startRevMotor() {
         frontTargetSpeed = findFrontMotorSpeed();
         backTargetSpeed = findBackMotorSpeed();
+    }
+
+    @Override
+    public void cancelFiring() {
+
     }
 
     private void lift() {
