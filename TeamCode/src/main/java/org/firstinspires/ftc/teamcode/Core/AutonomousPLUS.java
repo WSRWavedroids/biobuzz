@@ -63,6 +63,10 @@ public class AutonomousPLUS {
         robot.powerSet(speed);
     }
 
+    public void halt() {
+        robot.stopDriveMotors();
+    }
+
     /**
      * Moves without changing the anchor point of the movements. It's like an "absolute mode" of
      * sorts.

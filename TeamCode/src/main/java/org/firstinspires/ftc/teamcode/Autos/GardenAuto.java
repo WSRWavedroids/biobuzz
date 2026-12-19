@@ -43,11 +43,11 @@ public class GardenAuto extends OpMode {
     private Command intake = instant(() -> robot.intake.intake());
 
     private Command grabFromGarden = Command.build()
-            .setStart(() -> auto.move(FORWARD, 100))
+            .setStart(() -> auto.move(FORWARD, 140))
             .setDone(() -> auto.checkMovement());
 
     private Command retreatFromGarden = Command.build()
-            .setStart(() -> auto.move(BACKWARD, 100))
+            .setStart(() -> auto.move(BACKWARD, 140))
             .setDone(() -> auto.checkMovement());
 
     private Command stopIntake = instant(() -> robot.intake.stop());
@@ -61,7 +61,7 @@ public class GardenAuto extends OpMode {
             .setDone(() -> auto.checkMovement());
 
     private Command backIntoFiringPosition = Command.build()
-            .setStart(() -> auto.move(BACKWARD, 300))
+            .setStart(() -> auto.move(BACKWARD, 250)) // was 300 for full wall. This is to not let balls miss align.
             .setDone(() -> auto.checkMovement());
 
     private Command strafeToGoPark = Command.build()
@@ -69,8 +69,9 @@ public class GardenAuto extends OpMode {
             .setDone(() -> auto.checkMovement());
 
     private Command park = Command.build()
-            .setStart(() -> auto.move(FORWARD, 0))
+            .setStart(() -> auto.move(FORWARD, 1800))
             .setDone(() -> auto.checkMovement());
+
 
     private Command runAuto = sequential(
             fire,
@@ -88,7 +89,8 @@ public class GardenAuto extends OpMode {
             fire,
             movefromWall,
             strafeToGoPark,
-            testMovement
+            park,
+            waitMs(1000)
     );
 
     @Override
