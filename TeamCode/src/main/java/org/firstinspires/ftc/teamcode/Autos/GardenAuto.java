@@ -69,7 +69,7 @@ public class GardenAuto extends OpMode {
             .setDone(() -> auto.checkMovement());
 
     private Command park = Command.build()
-            .setStart(() -> auto.move(FORWARD, 1800))
+            .setStart(() -> auto.move(FORWARD, 1600))
             .setDone(() -> auto.checkMovement());
 
 

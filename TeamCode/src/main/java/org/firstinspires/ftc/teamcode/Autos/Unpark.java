@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.Core.FireMode;
 import org.firstinspires.ftc.teamcode.Core.LegacyAutoTuner;
 import org.firstinspires.ftc.teamcode.Core.Robot;
 
-@Autonomous(name = "Garden Side Auto")
+@Autonomous(name = "Flower Side Unpark")
 public class Unpark extends OpMode {
     private Robot robot;
     private AutonomousPLUS auto;
@@ -29,13 +29,9 @@ public class Unpark extends OpMode {
             .setStart(() -> auto.move(FORWARD, 250))
             .setDone(() -> auto.checkMovement());
 
-    private Command halt = Command.build()
-            .setStart(() -> auto.halt())
-            .setDone(() -> auto.checkMovement());
-
     private Command runAuto = sequential(
             park,
-            halt
+            waitMs(500)
     );
 
     @Override
@@ -49,7 +45,6 @@ public class Unpark extends OpMode {
         auto.speed = 0.25;
         auto.setTolerances(25);
         runAuto.schedule();
-
     }
 
     @Override
