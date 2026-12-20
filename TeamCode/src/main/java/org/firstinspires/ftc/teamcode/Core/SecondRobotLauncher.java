@@ -145,7 +145,7 @@ public class SecondRobotLauncher implements Launcher {
     }
 
     private double findMotorSpeed(double distance) {
-        return 1080;
+        return 1070;
     }
     private double findFiringAngle(double distance) {
         return 0;
