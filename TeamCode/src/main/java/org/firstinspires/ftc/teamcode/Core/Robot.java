@@ -31,8 +31,10 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetBallPathChain;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetElementPositionFinder;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetHiveTipDetector;
+import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetIntake;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetPedroPathingDriver;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetStorage;
+import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetTurret;
 import org.firstinspires.ftc.teamcode.Interfaces.BallPathChain;
 import org.firstinspires.ftc.teamcode.Interfaces.ElementPositionFinder;
 import org.firstinspires.ftc.teamcode.Interfaces.FiringDetailsCalculator;
@@ -195,12 +197,12 @@ public class Robot {
         ballPathChain = new PuppetBallPathChain(this);
         elementPositionFinder = new PuppetElementPositionFinder(this);
         hiveTipDetector = new PuppetHiveTipDetector(this);
-        intake = new BasicIntake(this);
-        launcher = new SecondRobotLauncher(this);
+        intake = new PuppetIntake(this);
+        launcher = new SecondRobotLauncherTester(this);
         pedroPathingDriver = new PuppetPedroPathingDriver(this);
         storage = new PuppetStorage(this);
         firingCalculator = new StationaryFiringCalculator(this);
-        turret = new SecondRobotTurretTester(this);
+        turret = new PuppetTurret(this);
 
 
 

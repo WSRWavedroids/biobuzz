@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode.Core;
 import com.pedropathing.math.Pose;
 
 public enum HiveSide {
+    // TODO Change to garden/park side system
     SCORING(58,144 - 54,144 - 58,144 - 54),
     AUDIENCE(58,54,144 - 58,54),
     NONE(0,0,0,0);
