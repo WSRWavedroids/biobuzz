@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 public class PositionTracker implements PedroPathingDriver {
 
-    // TODO
+    // TODO rework so alliance doesn't matter. Make use of rotational symmetry.
 
     private Robot robot;
     private Follower follower;
@@ -98,7 +98,7 @@ public class PositionTracker implements PedroPathingDriver {
     }
 
     @Override
-    @Deprecated
+    @Deprecated // Means "don't use". New way uses the FiringDetailsCalculator
     public double findDistanceToHive() {
         Pose hivePose;
         if (robot.alliance == BLUE) {

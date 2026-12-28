@@ -29,12 +29,13 @@ public class StationaryFiringCalculator implements FiringDetailsCalculator {
      *
      * @return The position of the nearest cell.
      */
+    // TODO rework this so that it doesn't matter what alliance we're on (rotational symmetry)
     private Pose getHivePose() {
         HiveSide currentHiveZone = robot.pedroPathingDriver.findHiveZone();
         if (robot.alliance == BLUE) {
-            return robot.pedroPathingDriver.findValidHiveZone().BLUE_POSE;
+            return currentHiveZone.BLUE_POSE;
         } else {
-            return robot.pedroPathingDriver.findValidHiveZone().RED_POSE;
+            return currentHiveZone.RED_POSE;
         }
     }
 }
