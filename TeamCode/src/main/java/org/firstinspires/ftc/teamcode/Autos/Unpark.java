@@ -54,4 +54,9 @@ public class Unpark extends OpMode {
             requestOpModeStop();
         }
     }
+
+    @Override
+    public void stop() {
+        runAuto.cancel();
+    }
 }

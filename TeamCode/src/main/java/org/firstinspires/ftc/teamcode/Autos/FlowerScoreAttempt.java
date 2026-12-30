@@ -60,4 +60,9 @@ public class FlowerScoreAttempt extends OpMode {
             requestOpModeStop();
         }
     }
+
+    @Override
+    public void stop() {
+        runAuto.cancel();
+    }
 }
