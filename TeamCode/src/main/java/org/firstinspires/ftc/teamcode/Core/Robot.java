@@ -109,7 +109,7 @@ public class Robot {
             this.limelightPipeline = limelightPipeline;
         }
     }
-    public Alliance alliance;
+    public Alliance alliance = Alliance.RED;
 
     public Pose robotPosition;
 
@@ -201,7 +201,7 @@ public class Robot {
         hiveTipDetector = new PuppetHiveTipDetector(this);
         intake = new BasicIntake(this);
         launcher = new SecondRobotLauncher(this);
-        pedroPathingDriver = new PuppetPedroPathingDriver(this);
+        pedroPathingDriver = new PositionTracker(this);
         storage = new PuppetStorage(this);
         firingCalculator = new StationaryFiringCalculator(this);
         turret = new SecondRobotTurretTester(this);
@@ -224,6 +224,7 @@ public class Robot {
         backLeftDrive.setZeroPowerBehavior(BRAKE);
         backRightDrive.setZeroPowerBehavior(BRAKE);
         frontLeftDrive.setZeroPowerBehavior(BRAKE);
+        uptakeMotor.setZeroPowerBehavior(BRAKE);
 
         uptakeMotor.setMode(RUN_USING_ENCODER);
 

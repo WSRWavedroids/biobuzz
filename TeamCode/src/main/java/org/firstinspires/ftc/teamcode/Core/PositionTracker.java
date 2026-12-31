@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Core;
 
+import static com.qualcomm.robotcore.eventloop.opmode.OpMode.blackboard;
 import static org.firstinspires.ftc.teamcode.Core.HiveSide.*;
 import static org.firstinspires.ftc.teamcode.Core.Robot.Alliance.*;
 import static org.firstinspires.ftc.teamcode.Core.Robot.FrontBack.*;
@@ -19,10 +20,13 @@ public class PositionTracker implements PedroPathingDriver {
     private Robot robot;
     private Follower follower;
     private Pose currentPose;
-
+    private final Pose DEFAULT_START_POSE = new Pose(72, 72, 0);
     public PositionTracker(Robot robot) {
         this.robot = robot;
         follower = Constants.create(robot.hardwareMap);
+
+        currentPose = (Pose) blackboard.getOrDefault("Pose", DEFAULT_START_POSE);
+        follower.setPose(currentPose);
     }
 
     @Override
@@ -39,6 +43,11 @@ public class PositionTracker implements PedroPathingDriver {
     public void followPath(Path path) {
 
     }
+
+    @Override
+    public void setPosition(Pose pose) {
+        follower.setPose(pose);
+    } //TODO add to the init of auto's and make a calibration in teleop
 
     @Override
     public Pose getPosition() {
@@ -114,6 +123,8 @@ public class PositionTracker implements PedroPathingDriver {
     public void update() {
         follower.localizer.update();
         currentPose = follower.pose();
+
+        blackboard.put("Pose", currentPose);
     }
 
     public void addTelemetry() {

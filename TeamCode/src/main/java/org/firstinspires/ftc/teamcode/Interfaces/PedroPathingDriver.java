@@ -20,6 +20,10 @@ public interface PedroPathingDriver {
     /**
      * @return Robots current pose
      */
+    void setPosition(Pose pose);
+    /**
+     * @return Sets robots pose
+     */
     Pose getPosition();
     /**
      * @return Creates a path to a pose.

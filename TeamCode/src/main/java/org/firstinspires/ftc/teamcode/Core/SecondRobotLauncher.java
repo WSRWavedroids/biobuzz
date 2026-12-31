@@ -54,7 +54,7 @@ public class SecondRobotLauncher implements Launcher {
     public void update() {
         switch (currentState) {
             case READY:
-                robot.uptakeMotor.setVelocity(-500);
+                robot.uptakeMotor.setVelocity(-250);
                 switch (fireMode) {
                     case NOT_FIRING:
                         break;
@@ -95,14 +95,14 @@ public class SecondRobotLauncher implements Launcher {
             case LAUNCHING:
                 if (Math.abs(robot.launcherMotor.getVelocity() - targetSpeed) <= LAUNCH_THRESHOLD) {
                     robot.intake.stop();
-                    robot.uptakeMotor.setVelocity(-500);
+                    robot.uptakeMotor.setVelocity(-250);
                     currentState = REVVING_MOTOR;
                 } else if (robot.runtime.seconds() - timerStartTime >= LAUNCHER_DONE_TIME_SECONDS) {
                     reset();
                     currentState = READY;
                 } else if (Math.abs(robot.uptakeMotor.getVelocity()) <= 100 && robot.runtime.seconds() - timerStartTime >= 0.5) {
                     // This detects if the uptake motor has jammed and unjams it.
-                    robot.uptakeMotor.setVelocity(-500);
+                    robot.uptakeMotor.setVelocity(-250);
                     timerStartTime = robot.runtime.seconds();
                     currentState = STALL_DETECTED;
                 }
@@ -149,6 +149,7 @@ public class SecondRobotLauncher implements Launcher {
 
     private double findMotorSpeed(double distance) {
         return 708;
+        //TODO use this findDistanceToHive() to make algorthm
     }
     private double findFiringAngle(double distance) {
         return 0.7;
