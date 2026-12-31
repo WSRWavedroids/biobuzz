@@ -79,55 +79,8 @@ public class TeleOp extends OpMode {
 
         robot.panels = Panels.INSTANCE;
 
-        getAllianceFromBlackboard(BLUE);
-
-        Pose startingPose = grabStartPose();
-
-        robot.robotPosition = new Pose(
-                startingPose.x(),
-                startingPose.y(),
-                startingPose.heading()
-        );
-
         // Tell the driver that initialization is complete.
         telemetry.addData("Status", "Initialized");
-    }
-
-    private Pose grabStartPose() {
-        Object pedroXFromBB = blackboard.getOrDefault("PedroX", 72.0);
-        Object pedroYFromBB = blackboard.getOrDefault("PedroY", 72.0);
-        Object pedroHeadingFromBB =  blackboard.getOrDefault("PedroHeading", Math.PI / 2);
-
-        double goodX = 72;
-        double goodY = 72;
-        double goodHeading = Math.PI / 2;
-
-        if (pedroXFromBB instanceof Number) {
-            goodX = (double) pedroXFromBB;
-        } else {
-            blackboardPositioningSucessful = false;
-        }
-        if (pedroYFromBB instanceof Number) {
-            goodY = (double) pedroYFromBB;
-        } else {
-            blackboardPositioningSucessful = false;
-        }
-        if (pedroHeadingFromBB instanceof Number) {
-            goodHeading = (double) pedroHeadingFromBB;
-        } else {
-            blackboardPositioningSucessful = false;
-        }
-        return new Pose(goodX, goodY, goodHeading);
-    }
-
-    private void getAllianceFromBlackboard(Robot.Alliance defaultAlliance) {
-        if (Objects.equals(blackboard.get(ALLIANCE_KEY), "RED")) {
-            robot.alliance = RED;
-        } else if (Objects.equals(blackboard.get(ALLIANCE_KEY), "BLUE")) {
-            robot.alliance = BLUE;
-        } else {
-            robot.alliance = defaultAlliance;
-        }
     }
 //blib
     /**
@@ -158,6 +111,9 @@ public class TeleOp extends OpMode {
         robot.update();
 
         //So Begins the input chain. At least try a bit to organize by driver
+        if (gamepad1.startWasPressed() && gamepad1.shareWasPressed()) {
+            resetPedroPosition();
+        }
         if (gamepad2.crossWasPressed()) { //A FOR XBOX LAYOUT
             robot.intake.intake();
         } else if (gamepad2.circleWasPressed()) { //A FOR XBOX LAYOUT
@@ -207,9 +163,6 @@ public class TeleOp extends OpMode {
      */
     public void stop() {
         telemetry.addData("Status", "Robot Stopped");
-        blackboard.put("PedroX", robot.robotPosition.x());
-        blackboard.put("PedroY", robot.robotPosition.y());
-        blackboard.put("PedroHeading", Math.toRadians(robot.robotPosition.heading()));
         if (killSwitchActivated){
             telemetry.addLine("Killswitch Hit!");
         }
@@ -316,16 +269,7 @@ public class TeleOp extends OpMode {
      * Resets the robot location to a predetermined reset point.
      */
     private void resetPedroPosition() {
-        final Pose blueResetPose = new Pose(133.28, 10.75, Math.PI / 2);
-        final Pose redResetPose = new Pose(9.59, 9.67, Math.PI /2);
-        if (gamepad1.start && gamepad1.shareWasPressed()) {
-            if (robot.alliance == BLUE) {
-
-            }
-            if (robot.alliance == RED) {
-
-            }
-        }
+        robot.pedroPathingDriver.setPosition(new Pose(8.75,8,0));
     }
 
     private void doTelemetryStuff() {

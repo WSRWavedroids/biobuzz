@@ -6,6 +6,7 @@ import static org.firstinspires.ftc.teamcode.Core.Robot.MoveDirection.FORWARD;
 import static org.firstinspires.ftc.teamcode.Core.Robot.MoveDirection.RIGHT;
 
 import com.pedropathing.ivy.Command;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -44,6 +45,7 @@ public class FlowerScoreAttempt extends OpMode {
     public void init() {
         robot = new Robot(hardwareMap, telemetry, this);
         auto = new AutonomousPLUS(robot);
+        robot.pedroPathingDriver.setPosition(new Pose(0,0,0));//TODO Set the actual starting position
     }
 
     @Override

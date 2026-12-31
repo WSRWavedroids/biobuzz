@@ -41,6 +41,11 @@ public class PuppetPedroPathingDriver implements PedroPathingDriver {
     }
 
     @Override
+    public void setPosition(Pose pose) {
+
+    }
+
+    @Override
     public Pose getPosition() {
         return new Pose(x, y, heading);
     }
