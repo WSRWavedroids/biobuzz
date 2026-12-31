@@ -23,7 +23,8 @@ public class SecondRobotLauncher implements Launcher {
 
     public SecondRobotLauncher(Robot robot) {
         this.robot = robot;
-        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(225, 0, 0, 15));
+        robot.launcherMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(120, 0, 0, 13.8));
+        robot.launcherMotorTwo.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(120, 0, 0, 13.8));
     }
 
     @Override
@@ -53,7 +54,7 @@ public class SecondRobotLauncher implements Launcher {
     public void update() {
         switch (currentState) {
             case READY:
-                robot.uptakeMotor.setVelocity(-1500);
+                robot.uptakeMotor.setVelocity(-500);
                 switch (fireMode) {
                     case NOT_FIRING:
                         break;
@@ -92,16 +93,16 @@ public class SecondRobotLauncher implements Launcher {
                 }
                 break;
             case LAUNCHING:
-                if (robot.launcherMotor.getVelocity() - targetSpeed <= LAUNCH_THRESHOLD) {
+                if (Math.abs(robot.launcherMotor.getVelocity() - targetSpeed) <= LAUNCH_THRESHOLD) {
                     robot.intake.stop();
-                    robot.uptakeMotor.setVelocity(-1500);
+                    robot.uptakeMotor.setVelocity(-500);
                     currentState = REVVING_MOTOR;
                 } else if (robot.runtime.seconds() - timerStartTime >= LAUNCHER_DONE_TIME_SECONDS) {
                     reset();
                     currentState = READY;
                 } else if (Math.abs(robot.uptakeMotor.getVelocity()) <= 100 && robot.runtime.seconds() - timerStartTime >= 0.5) {
                     // This detects if the uptake motor has jammed and unjams it.
-                    robot.uptakeMotor.setVelocity(-1000);
+                    robot.uptakeMotor.setVelocity(-500);
                     timerStartTime = robot.runtime.seconds();
                     currentState = STALL_DETECTED;
                 }
@@ -120,6 +121,7 @@ public class SecondRobotLauncher implements Launcher {
     public void addTelemetry() {
         robot.telemetry.addLine("Launcher:");
         robot.telemetry.addData("Launcher Velocity", robot.launcherMotor.getVelocity());
+        robot.telemetry.addData("Launcher Velocity", robot.launcherMotorTwo.getVelocity());
         robot.telemetry.addData("Launcher Target Velocity", targetSpeed);
         robot.telemetry.addData("Uptake Velocity", robot.uptakeMotor.getVelocity());
         robot.telemetry.addData("State", currentState);
@@ -142,13 +144,14 @@ public class SecondRobotLauncher implements Launcher {
     private void setMotorVelocity(double velocity) {
         targetSpeed = velocity;
         robot.launcherMotor.setVelocity(velocity);
+        robot.launcherMotorTwo.setVelocity(velocity);
     }
 
     private double findMotorSpeed(double distance) {
-        return 1070;
+        return 708;
     }
     private double findFiringAngle(double distance) {
-        return 0;
+        return 0.7;
     }
 
     private void reset() {

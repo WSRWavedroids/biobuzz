@@ -59,6 +59,7 @@ public class Robot {
     @Deprecated
     public DcMotorEx frontLauncherWheels;
     public DcMotorEx launcherMotor;
+    public DcMotorEx launcherMotorTwo;
 
     public Servo turretServo;
     public Servo leftLauncherServo;
@@ -164,6 +165,7 @@ public class Robot {
         backRightDrive = hardwareMap.get(DcMotorEx.class, "backRightDrive");
 
         launcherMotor = hardwareMap.get(DcMotorEx.class, "launcherMotor");
+        launcherMotorTwo = hardwareMap.get(DcMotorEx.class, "launcherMotorTwo");
 
         turretServo = hardwareMap.get(Servo.class, "turretServo");
 
@@ -197,12 +199,12 @@ public class Robot {
         ballPathChain = new PuppetBallPathChain(this);
         elementPositionFinder = new PuppetElementPositionFinder(this);
         hiveTipDetector = new PuppetHiveTipDetector(this);
-        intake = new PuppetIntake(this);
-        launcher = new SecondRobotLauncherTester(this);
+        intake = new BasicIntake(this);
+        launcher = new SecondRobotLauncher(this);
         pedroPathingDriver = new PuppetPedroPathingDriver(this);
         storage = new PuppetStorage(this);
         firingCalculator = new StationaryFiringCalculator(this);
-        turret = new PuppetTurret(this);
+        turret = new SecondRobotTurretTester(this);
 
 
 
@@ -212,8 +214,10 @@ public class Robot {
         backLeftDrive.setDirection(FORWARD);
         backRightDrive.setDirection(REVERSE);
 
-        launcherMotor.setDirection(REVERSE); // Needs to be reversed
-        uptakeMotor.setDirection(REVERSE);
+        launcherMotor.setDirection(FORWARD);
+        launcherMotorTwo.setDirection(REVERSE);
+
+        uptakeMotor.setDirection(FORWARD);
 
         // This tells the motors to chill when we're not powering them.
         frontRightDrive.setZeroPowerBehavior(BRAKE);
