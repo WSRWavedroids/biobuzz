@@ -1,13 +1,12 @@
 package org.firstinspires.ftc.teamcode.Core;
 
 import org.firstinspires.ftc.teamcode.Interfaces.Turret;
-import org.firstinspires.ftc.teamcode.Interfaces.FiringDetailsCalculator;
 
 public class RobotTurret implements Turret {
     private final Robot robot;
     private double targetAngle = 0; //starts facing right, positive angle is counterclockwise
     private double targetPosition = 0;
-    private Mode currentMode = Mode.LOCKED_FORWARD;
+    private Mode currentMode = Mode.ENABLED;
     public RobotTurret(Robot robot) {
         this.robot = robot;
     }
@@ -19,13 +18,10 @@ public class RobotTurret implements Turret {
     public void update() {
         switch (currentMode) {
             case ENABLED:
-                targetAngle = robot.firingCalculator.findAngleToHive();
-                break;
-            case LOCKED_ZERO:
-                targetAngle = 0;
+                targetAngle = robot.firingCalculator.findAngleToHive() - robot.pedroPathingDriver.getPosition().heading();
                 break;
             case LOCKED_FORWARD:
-                targetAngle = Math.PI/2;
+                targetAngle = 0;
                 break;
         }
 
@@ -42,13 +38,30 @@ public class RobotTurret implements Turret {
         currentMode = mode;
     }
 
+    @Override
+    public void addTelemetry() {
+        robot.telemetry.addLine("Turret");
+        robot.telemetry.addData("Target Angle", Robot.roundToDecimalPoint(Math.toDegrees(targetAngle), 0.01));
+        robot.telemetry.addData("Reduced Target Angle", Robot.roundToDecimalPoint(Math.toDegrees(clampedRadians), 0.01));
+        robot.telemetry.addData("Target Position", Robot.roundToDecimalPoint(targetPosition, 0.01));
+    }
+
+    private double clampedRadians = 0;
     /**
      * TODO
      * @param rad
      * @return
      */
     private double radiansToTurretUnits(double rad) {
-        return 0; //TODO
+        while (rad < -Math.PI) {
+            rad += 2 * Math.PI;
+        }
+        while (rad > Math.PI) {
+            rad -= 2 * Math.PI;
+        }
+        clampedRadians = rad; // (rad + (3 * Math.PI)) % (2 * Math.PI) - (Math.PI);
+        return 1 - (rad / (2 * Math.PI) + 0.5);
+
     }
 
 

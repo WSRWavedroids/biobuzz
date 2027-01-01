@@ -21,6 +21,7 @@ public class PositionTracker implements PedroPathingDriver {
     private Follower follower;
     private Pose currentPose;
     private final Pose DEFAULT_START_POSE = new Pose(72, 72, 0);
+
     public PositionTracker(Robot robot) {
         this.robot = robot;
         follower = Constants.create(robot.hardwareMap);
@@ -129,7 +130,11 @@ public class PositionTracker implements PedroPathingDriver {
 
     public void addTelemetry() {
         robot.telemetry.addLine("Position Tracker");
-        robot.telemetry.addData("Current Pose", currentPose);
+        robot.telemetry.addLine("Current Pose:");
+        robot.telemetry.addLine("X: " + Robot.roundToDecimalPoint(currentPose.x(), 0.01) +
+                "Y: " + Robot.roundToDecimalPoint(currentPose.y(), 0.01) +
+                "Heading (Degrees): " + Robot.roundToDecimalPoint(Math.toDegrees(currentPose.heading()), 0.01)
+        );
         robot.telemetry.addLine();
     }
 }

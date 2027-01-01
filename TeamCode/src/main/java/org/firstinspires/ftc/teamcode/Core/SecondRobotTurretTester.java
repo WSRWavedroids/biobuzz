@@ -20,4 +20,9 @@ public class SecondRobotTurretTester implements Turret {
     public void setMode(Mode mode) {
 
     }
+
+    @Override
+    public void addTelemetry() {
+
+    }
 }

@@ -35,6 +35,7 @@ import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetIntake;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetPedroPathingDriver;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetStorage;
 import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetTurret;
+import org.firstinspires.ftc.teamcode.Core.PuppetClasses.PuppetTurretPositioner;
 import org.firstinspires.ftc.teamcode.Interfaces.BallPathChain;
 import org.firstinspires.ftc.teamcode.Interfaces.ElementPositionFinder;
 import org.firstinspires.ftc.teamcode.Interfaces.FiringDetailsCalculator;
@@ -204,7 +205,7 @@ public class Robot {
         pedroPathingDriver = new PositionTracker(this);
         storage = new PuppetStorage(this);
         firingCalculator = new StationaryFiringCalculator(this);
-        turret = new SecondRobotTurretTester(this);
+        turret = new RobotTurret(this);
 
 
 
@@ -231,7 +232,7 @@ public class Robot {
         //This is new..
         telemetry.addData("Status", "Initialized");
 
-        if (alliance == null) alliance = Alliance.BLUE;
+        if (alliance == null) alliance = Alliance.RED;
 
         runtime = new ElapsedTime();
     }
@@ -261,6 +262,7 @@ public class Robot {
         intake.addTelemetry();
         launcher.addTelemetry();
         pedroPathingDriver.addTelemetry();
+        turret.addTelemetry();
     }
 
     /**

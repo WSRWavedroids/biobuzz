@@ -19,4 +19,9 @@ public class PuppetTurret implements Turret {
 
     }
 
+    @Override
+    public void addTelemetry() {
+
+    }
+
 }

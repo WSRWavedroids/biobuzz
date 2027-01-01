@@ -144,9 +144,9 @@ public class TeleOp extends OpMode {
         }
         runTrackpadFunctions();
 
-        if (gamepad2.right_stick_button) {
+        //if (gamepad2.right_stick_button) {
             doTelemetryStuff();
-        }
+        //}
 
         switchAlliance();
         controlMode();

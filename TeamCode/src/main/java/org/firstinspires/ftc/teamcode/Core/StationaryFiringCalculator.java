@@ -17,7 +17,7 @@ public class StationaryFiringCalculator implements FiringDetailsCalculator {
         final Pose robotPose = robot.pedroPathingDriver.getPosition();
         final Pose hivePose = getHivePose();
         final double globalAngle = Math.atan2(robotPose.y() - hivePose.y(), robotPose.x() - hivePose.x());
-        return globalAngle - robotPose.heading();
+        return globalAngle; //- robotPose.heading();
     }
 
     @Override
