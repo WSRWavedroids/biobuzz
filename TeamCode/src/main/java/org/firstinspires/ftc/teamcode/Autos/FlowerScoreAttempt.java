@@ -45,7 +45,7 @@ public class FlowerScoreAttempt extends OpMode {
     public void init() {
         robot = new Robot(hardwareMap, telemetry, this);
         auto = new AutonomousPLUS(robot);
-        robot.pedroPathingDriver.setPosition(new Pose(0,0,0));//TODO Set the actual starting position
+        robot.pedroPathingDriver.setPosition(new Pose(61.04,135.68,Math.toRadians(270)));
     }
 
     @Override

@@ -59,10 +59,15 @@ public class RobotTurret implements Turret {
         while (rad > Math.PI) {
             rad -= 2 * Math.PI;
         }
+        rad = limitAngle(rad, Math.toRadians(45));
         clampedRadians = rad; // (rad + (3 * Math.PI)) % (2 * Math.PI) - (Math.PI);
         return 1 - (rad / (2 * Math.PI) + 0.5);
 
     }
 
-
+    private double limitAngle(double target, double limit) {
+        if (target > limit) return limit;
+        else if (target < -limit) return -limit;
+        else return target;
+    }
 }

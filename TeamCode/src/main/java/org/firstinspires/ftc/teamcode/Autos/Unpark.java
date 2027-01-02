@@ -39,7 +39,7 @@ public class Unpark extends OpMode {
     public void init() {
         robot = new Robot(hardwareMap, telemetry, this);
         auto = new AutonomousPLUS(robot);
-        robot.pedroPathingDriver.setPosition(new Pose(0,0,0));//TODO Set the actual starting position
+        robot.pedroPathingDriver.setPosition(new Pose(16.27, 136.09, Math.toRadians(270)));
     }
 
     @Override

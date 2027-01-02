@@ -135,6 +135,7 @@ public class PositionTracker implements PedroPathingDriver {
                 "Y: " + Robot.roundToDecimalPoint(currentPose.y(), 0.01) +
                 "Heading (Degrees): " + Robot.roundToDecimalPoint(Math.toDegrees(currentPose.heading()), 0.01)
         );
+        robot.telemetry.addData("Distance to Cell", robot.firingCalculator.findDistanceToHive());
         robot.telemetry.addLine();
     }
 }

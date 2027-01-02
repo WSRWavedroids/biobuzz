@@ -269,7 +269,7 @@ public class TeleOp extends OpMode {
      * Resets the robot location to a predetermined reset point.
      */
     private void resetPedroPosition() {
-        robot.pedroPathingDriver.setPosition(new Pose(8.75,8,0));
+        robot.pedroPathingDriver.setPosition(new Pose(14.05,8.6,0));
     }
 
     private void doTelemetryStuff() {

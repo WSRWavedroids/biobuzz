@@ -148,11 +148,10 @@ public class SecondRobotLauncher implements Launcher {
     }
 
     private double findMotorSpeed(double distance) {
-        return 708;
-        //TODO use this findDistanceToHive() to make algorthm
+        return 68.48764 * Math.sin(0.236685 * distance - 2.30397) + 770.69946;
     }
     private double findFiringAngle(double distance) {
-        return 0.7;
+        return 0.756501 / (1 + Math.pow(Math.E, -(0.0921831 * distance - 0.76824)));
     }
 
     private void reset() {

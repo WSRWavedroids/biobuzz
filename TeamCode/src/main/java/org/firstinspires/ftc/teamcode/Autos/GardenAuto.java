@@ -44,11 +44,11 @@ public class GardenAuto extends OpMode {
     private Command intake = instant(() -> robot.intake.intake());
 
     private Command grabFromGarden = Command.build()
-            .setStart(() -> auto.move(FORWARD, 140))
+            .setStart(() -> auto.move(FORWARD, 180))
             .setDone(() -> auto.checkMovement());
 
     private Command retreatFromGarden = Command.build()
-            .setStart(() -> auto.move(BACKWARD, 140))
+            .setStart(() -> auto.move(BACKWARD, 180))
             .setDone(() -> auto.checkMovement());
 
     private Command stopIntake = instant(() -> robot.intake.stop());
@@ -75,8 +75,8 @@ public class GardenAuto extends OpMode {
 
 
     private Command runAuto = sequential(
-            fire,
             movefromWall,
+            fire,
             turnAroundOne,
             strafeOverToGarden,
             intake,
@@ -86,9 +86,9 @@ public class GardenAuto extends OpMode {
             retreatFromGarden,
             strafeLeftTowardsFiringPosition,
             turnAroundToFire,
-            backIntoFiringPosition,
+            //backIntoFiringPosition,
             fire,
-            movefromWall,
+            //movefromWall,
             strafeToGoPark,
             park,
             waitMs(1000)
@@ -98,13 +98,13 @@ public class GardenAuto extends OpMode {
     public void init() {
         robot = new Robot(hardwareMap, telemetry, this);
         auto = new AutonomousPLUS(robot);
-        robot.pedroPathingDriver.setPosition(new Pose(0,0,0));//TODO Set the actual starting position
+        robot.pedroPathingDriver.setPosition(new Pose(62.75, 8.11, Math.toRadians(90)));
     }
 
     @Override
     public void start() {
         auto.speed = 0.25;
-        auto.setTolerances(25);
+        auto.setTolerances(15);
         runAuto.schedule();
 
     }
